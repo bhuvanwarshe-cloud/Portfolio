@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
 import { Mail, Heart } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
 import { personalInfo, navLinks, socialLinks } from '../data/portfolioData';
 
 const ICON_MAP = {
   github: FaGithub,
   linkedin: FaLinkedin,
+  leetcode: SiLeetcode,
   twitter: FaTwitter,
   mail: Mail,
 };

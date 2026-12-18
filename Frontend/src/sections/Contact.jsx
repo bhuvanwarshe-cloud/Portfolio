@@ -3,6 +3,7 @@ import axios from 'axios';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Mail, Send, MapPin, CheckCircle, Loader, Wifi } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
 import { personalInfo, socialLinks } from '../data/portfolioData';
 import { useBackendWarmup } from '../hooks/useBackendWarmup';
 
@@ -19,6 +20,7 @@ function useScrollReveal() {
 const SOCIAL_ICON_MAP = {
   github: FaGithub,
   linkedin: FaLinkedin,
+  leetcode: SiLeetcode,
   twitter: FaTwitter,
   mail: Mail,
 };
@@ -26,6 +28,7 @@ const SOCIAL_ICON_MAP = {
 const SOCIAL_COLORS = {
   github: '#e8f4fd',
   linkedin: '#0077b5',
+  leetcode: '#f59e0b',
   twitter: '#1da1f2',
   mail: '#00d4ff',
 };
@@ -105,7 +108,7 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           style={{ marginBottom: '4rem', textAlign: 'center' }}
         >
-          <div className="hud-label" style={{ marginBottom: '0.75rem', justifyContent: 'center' }}>06 — Signal Channel</div>
+          <div className="hud-label" style={{ marginBottom: '0.75rem', justifyContent: 'center' }}>09 — Signal Channel</div>
           <h2 className="section-title" style={{ textAlign: 'center' }}>
             Let's Build Something <span className="gradient-text-arc">Meaningful</span>
           </h2>
@@ -300,7 +303,7 @@ export default function Contact() {
                 </div>
 
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
                     <div>
                       <label htmlFor="name" style={{ fontFamily: 'var(--font-hud)', fontSize: '0.58rem', letterSpacing: '0.12em', color: 'var(--text-muted)', marginBottom: '0.4rem', display: 'block', textTransform: 'uppercase' }}>Name</label>
                       <input id="name" name="name" type="text" required placeholder="Your Name" value={form.name} onChange={handleChange} className="form-input" />

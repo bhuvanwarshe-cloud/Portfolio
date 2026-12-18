@@ -10,6 +10,9 @@ import { useBackendWarmup } from './hooks/useBackendWarmup';
 const About = lazy(() => import('./sections/About'));
 const Skills = lazy(() => import('./sections/Skills'));
 const Projects = lazy(() => import('./sections/Projects'));
+const DeveloperActivity = lazy(() => import('./sections/DeveloperActivity'));
+const Journey = lazy(() => import('./sections/Journey'));
+const Resume = lazy(() => import('./sections/Resume'));
 const Mindset = lazy(() => import('./sections/Mindset'));
 const Contact = lazy(() => import('./sections/Contact'));
 
@@ -28,7 +31,6 @@ function SectionLoader() {
         alignItems: 'center',
         gap: '1rem',
       }}>
-        {/* Arc reactor mini */}
         <div style={{
           width: 36, height: 36,
           borderRadius: '50%',
@@ -58,18 +60,11 @@ export default function App() {
 
   return (
     <>
-      {/* Custom HUD Cursor */}
       <CustomCursor />
-
-      {/* Animated particle background with cursor glow */}
       <ParticleBackground />
-
-      {/* Sticky HUD navbar */}
       <Navbar />
 
-      {/* Main content */}
       <main>
-        {/* Hero — eagerly loaded (above the fold) */}
         <Hero />
 
         <Suspense fallback={<SectionLoader />}>
@@ -82,6 +77,18 @@ export default function App() {
 
         <Suspense fallback={<SectionLoader />}>
           <Projects />
+        </Suspense>
+
+        <Suspense fallback={<SectionLoader />}>
+          <DeveloperActivity />
+        </Suspense>
+
+        <Suspense fallback={<SectionLoader />}>
+          <Journey />
+        </Suspense>
+
+        <Suspense fallback={<SectionLoader />}>
+          <Resume />
         </Suspense>
 
         <Suspense fallback={<SectionLoader />}>

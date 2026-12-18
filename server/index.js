@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import contactRoutes from './routes/contact.routes.js';
+import leetcodeRoutes from './routes/leetcode.routes.js';
+import githubRoutes from './routes/github.routes.js';
 import { globalRateLimiter } from './middleware/rateLimiter.js';
 
 // ─── Load env variables FIRST before anything else reads them ─────────────────
@@ -74,6 +76,8 @@ app.use(globalRateLimiter);
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 app.use('/api/contact', contactRoutes);
+app.use('/api/leetcode', leetcodeRoutes);
+app.use('/api/github', githubRoutes);
 
 // ─── Health Check Routes ──────────────────────────────────────────────────────
 // GET /  — warmup ping used by useBackendWarmup() on the React frontend

@@ -88,13 +88,6 @@ function MindsetCard({ value, index }) {
       }}>
         {value.description}
       </p>
-
-      {/* Bottom accent line (hover activates via CSS ::after) */}
-      <style>{`
-        .mindset-card::after {
-          background: ${value.color} !important;
-        }
-      `}</style>
     </motion.div>
   );
 }
@@ -115,7 +108,7 @@ export default function Mindset() {
           transition={{ duration: 0.6 }}
           style={{ marginBottom: '1.5rem', textAlign: 'center' }}
         >
-          <div className="hud-label" style={{ marginBottom: '0.75rem', justifyContent: 'center' }}>05 — Core Directives</div>
+          <div className="hud-label" style={{ marginBottom: '0.75rem', justifyContent: 'center' }}>08 — Core Directives</div>
           <h2 className="section-title" style={{ textAlign: 'center' }}>
             The <span className="gradient-text-stark">Stark</span> &amp;{' '}
             <span className="gradient-text-arc">Cap</span> Protocol
@@ -133,7 +126,7 @@ export default function Mindset() {
           transition={{ delay: 0.2 }}
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
             gap: '1px',
             marginBottom: '3rem',
             borderRadius: '8px',

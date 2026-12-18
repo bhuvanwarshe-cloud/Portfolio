@@ -1,7 +1,8 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Mail, ExternalLink, Zap } from 'lucide-react';
+import { ArrowDown, Mail, ExternalLink, Zap, Download } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
 import { personalInfo, socialLinks } from '../data/portfolioData';
 
 /** Typing animation hook */
@@ -16,8 +17,10 @@ function useTypingEffect(words, typingSpeed = 75, deletingSpeed = 40, pauseMs = 
     if (!deleting && displayed === word) {
       timeout = setTimeout(() => setDeleting(true), pauseMs);
     } else if (deleting && displayed === '') {
-      setDeleting(false);
-      setWordIndex((i) => (i + 1) % words.length);
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setWordIndex((i) => (i + 1) % words.length);
+      }, 0);
     } else if (!deleting) {
       timeout = setTimeout(() => setDisplayed(word.slice(0, displayed.length + 1)), typingSpeed);
     } else {
@@ -40,6 +43,7 @@ const TYPED_WORDS = [
 const ICON_MAP = {
   github: FaGithub,
   linkedin: FaLinkedin,
+  leetcode: SiLeetcode,
   mail: Mail,
 };
 
@@ -279,7 +283,7 @@ export default function Hero() {
               }}
             >
               <span style={{ width: 30, height: 1, background: 'rgba(0,212,255,0.5)' }} />
-              {personalInfo.role}
+              {personalInfo.role} · E&amp;TC Student
               <span style={{ width: 30, height: 1, background: 'rgba(0,212,255,0.5)' }} />
             </motion.div>
 
@@ -323,13 +327,13 @@ export default function Hero() {
             {/* CTA Buttons */}
             <motion.div
               variants={itemVariants}
-              style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}
+              style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}
             >
               <motion.a
                 href="#projects"
                 onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
                 className="btn-primary"
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -338,11 +342,25 @@ export default function Hero() {
                 </span>
               </motion.a>
               <motion.a
+                href={personalInfo.resume}
+                download={personalInfo.resumeFilename}
+                className="btn-outline"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                style={{ padding: '0.8rem 1.55rem' }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Download size={14} />
+                  Download Résumé
+                </span>
+              </motion.a>
+              <motion.a
                 href="#contact"
                 onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
                 className="btn-outline"
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
+                style={{ padding: '0.8rem 1.55rem' }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Mail size={14} />

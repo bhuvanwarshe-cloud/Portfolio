@@ -9,7 +9,7 @@ function useScrollReveal() {
   return { ref, isInView };
 }
 
-function AnimatedStat({ value, label, icon, delay = 0 }) {
+function AnimatedStat({ value, label, delay = 0 }) {
   const { ref, isInView } = useScrollReveal();
   return (
     <motion.div
@@ -134,8 +134,11 @@ export default function About() {
                 <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.2rem', color: '#e8f4fd', marginBottom: '0.2rem' }}>
                   Bhuvan Warshe
                 </div>
-                <div style={{ fontFamily: 'var(--font-hud)', fontSize: '0.65rem', letterSpacing: '0.15em', color: 'rgba(0, 212, 255, 0.8)', textTransform: 'uppercase' }}>
+                <div style={{ fontFamily: 'var(--font-hud)', fontSize: '0.62rem', letterSpacing: '0.14em', color: 'rgba(0, 212, 255, 0.85)', textTransform: 'uppercase', marginBottom: '0.2rem' }}>
                   Clearance Level: Admin
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                  {personalInfo.education}
                 </div>
               </div>
             </div>
@@ -165,7 +168,7 @@ export default function About() {
                           .replace(/\b(const|let|async|await|return|new|this)\b/g, '<span style="color:#a855f7">$1</span>')
                           .replace(/"([^"]+)"/g, '<span style="color:#34d399">"$1"</span>')
                           .replace(/'([^']+)'/g, "<span style='color:#34d399'>'$1'</span>")
-                          .replace(/\b(developer|solve|think|ship|plan|build|values|name|stack|philosophy|currentlyBuilding|mindset)\b/g, '<span style="color:#00d4ff">$1</span>')
+                          .replace(/\b(developer|solve|think|ship|plan|build|values|name|background|stack|philosophy|currentlyBuilding|mindset)\b/g, '<span style="color:#00d4ff">$1</span>')
                           .replace(/\/\/ .+/g, (m) => `<span style="color:rgba(0,212,255,0.35)">⟵ ${m.slice(3)}</span>`),
                       }}
                     />
@@ -251,7 +254,7 @@ export default function About() {
             >
               <div style={{
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
                 gap: '1rem',
               }}>
                 {[
@@ -298,16 +301,33 @@ export default function About() {
               </div>
             </motion.div>
 
-            {/* Resume CTA */}
+            {/* Resume / Connect CTA */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.9 }}
+              style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}
             >
-              <a href={personalInfo.resume} download className="btn-primary" style={{ display: 'inline-flex' }}>
+              <a
+                href={personalInfo.resume}
+                download={personalInfo.resumeFilename}
+                className="btn-primary"
+                style={{ display: 'inline-flex' }}
+              >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  📄 Download Resume
+                  📄 Download Résumé
                 </span>
+              </a>
+              <a
+                href="#resume"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="btn-outline"
+                style={{ display: 'inline-flex' }}
+              >
+                View Dossier
               </a>
             </motion.div>
           </div>

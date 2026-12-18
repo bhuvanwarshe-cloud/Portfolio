@@ -739,7 +739,7 @@ body {
   position: absolute;
   bottom: 0; left: 0;
   width: 0; height: 2px;
-  background: currentColor;
+  background: var(--card-color, var(--arc-blue));
   transition: width 0.5s var(--ease-smooth);
 }
 
@@ -860,4 +860,51 @@ body.cursor-none-global * {
 
 .arc-pulse {
   animation: arc-pulse 2.5s infinite ease-in-out;
+}
+
+/* ─── RESPONSIVE NAVBAR HELPERS ─── */
+.desktop-nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.mobile-hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.45rem;
+}
+
+@media (max-width: 900px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-hamburger-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+/* ─── ACCESSIBLE FOCUS RINGS ─── */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--arc-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

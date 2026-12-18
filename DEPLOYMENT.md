@@ -241,6 +241,17 @@ Success JSON → React shows "Signal Received!" ✅
 | Variable | Description |
 |----------|-------------|
 | `VITE_API_URL` | Full URL of your Render backend |
+| `VITE_LEETCODE_USERNAME` | Optional LeetCode handle override (defaults to `Bhuvan-warshe`) |
+| `VITE_GITHUB_USERNAME` | Optional GitHub handle override (defaults to `bhuvanwarshe-cloud`) |
+
+### Résumé Asset Replacement
+Place your updated résumé PDF at `Frontend/public/Bhuvan_Warshe_Resume.pdf` (keeping the same filename) to update both the View and Download actions portfolio-wide.
+
+### Developer Activity Telemetry (GitHub & LeetCode)
+The portfolio fetches live public metrics server-side (no secrets required in frontend code):
+- **Vercel / Vite Dev:** `Frontend/api/leetcode.js` and `Frontend/api/github.js` serve `GET /api/leetcode` and `GET /api/github` with 15-minute caching (`s-maxage=900`).
+- **Render Express Backend:** `server/routes/leetcode.routes.js` and `server/routes/github.routes.js` expose the same endpoints with a 15-minute in-memory cache (optional `GITHUB_TOKEN` env var supported server-side).
+- **Fallback:** If upstream APIs are unavailable or rate-limited, the UI renders clean profile-link cards without fabricated stats.
 
 ### Backend (Render)
 | Variable | Description |
