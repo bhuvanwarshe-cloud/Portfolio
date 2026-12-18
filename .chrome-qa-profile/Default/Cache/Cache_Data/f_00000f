@@ -1,0 +1,873 @@
+// ─── Portfolio Data ───────────────────────────────────────────────
+// Centralized, verified dataset for Bhuvan Warshe's portfolio
+import { links } from "/src/data/links.js";
+export const personalInfo = {
+	name: "Bhuvan Warshe",
+	role: "Full Stack Developer",
+	education: "B.Tech, Electronics & Telecommunication Engineering · YCCE, Nagpur",
+	cgpa: "9.0 / 10",
+	semester: "5th Semester · Expected 2028",
+	tagline: "I build real systems, not just projects.",
+	email: links.email,
+	phone: links.phone,
+	location: "Nagpur, Maharashtra, India",
+	github: links.github,
+	linkedin: links.linkedin,
+	leetcode: links.leetcode,
+	twitter: "https://twitter.com/bhuvanwarshe",
+	resume: links.resume,
+	resumeFilename: links.resumeFilename,
+	avatar: null,
+	bio: ["I'm Bhuvan Warshe — an Electronics & Telecommunication Engineering student at Yeshwantrao Chavan College of Engineering (YCCE), Nagpur (9.0/10 CGPA, 5th semester) with hands-on experience building full-stack and AI-enabled applications.", "Interested in applied AI, Generative AI, and scalable software architecture, my project work spans React/TypeScript web platforms, Python & FastAPI services, voice-assistant workflows, and data visualization pipelines. Seeking engineering & AI/ML opportunities where I can ship dependable, real-world systems."],
+	stats: [
+		{
+			label: "CGPA (YCCE)",
+			value: "9.0"
+		},
+		{
+			label: "SIH Internal Qualifies",
+			value: "2×"
+		},
+		{
+			label: "Core Projects",
+			value: "9"
+		},
+		{
+			label: "Current Semester",
+			value: "5th"
+		}
+	]
+};
+export const resumeMetadata = {
+	fileUrl: links.resume,
+	fileName: links.resumeFilename,
+	candidateName: "Bhuvan Warshe",
+	degree: "B.Tech, Electronics & Telecommunication Engineering",
+	institution: "Yeshwantrao Chavan College of Engineering (YCCE), Nagpur",
+	graduation: "Expected 2028",
+	cgpa: "9.0/10",
+	semester: "Currently in 5th semester",
+	location: "Nagpur, Maharashtra",
+	focus: "Applied AI, Generative AI, Full-Stack Systems & API Services",
+	achievements: ["Two-time participant in Smart India Hackathon (SIH).", "Cleared the college-level internal hackathon in both SIH attempts."]
+};
+export const skills = [
+	{
+		category: "Programming & Core",
+		icon: "💻",
+		color: "#00d4ff",
+		items: [
+			{
+				name: "Python",
+				level: 88
+			},
+			{
+				name: "JavaScript (ES6+)",
+				level: 88
+			},
+			{
+				name: "TypeScript",
+				level: 82
+			},
+			{
+				name: "C++",
+				level: 80
+			},
+			{
+				name: "SQL",
+				level: 84
+			},
+			{
+				name: "HTML5 / CSS3",
+				level: 92
+			}
+		]
+	},
+	{
+		category: "Frontend & UI",
+		icon: "⚛️",
+		color: "#38bdf8",
+		items: [
+			{
+				name: "React.js",
+				level: 90
+			},
+			{
+				name: "Vite / Next.js",
+				level: 84
+			},
+			{
+				name: "Tailwind CSS",
+				level: 88
+			},
+			{
+				name: "Framer Motion",
+				level: 78
+			},
+			{
+				name: "Recharts / CesiumJS",
+				level: 74
+			},
+			{
+				name: "Responsive UX",
+				level: 90
+			}
+		]
+	},
+	{
+		category: "Backend & Applied AI",
+		icon: "⚙️",
+		color: "#ef4444",
+		items: [
+			{
+				name: "Node.js & Express.js",
+				level: 86
+			},
+			{
+				name: "FastAPI",
+				level: 80
+			},
+			{
+				name: "REST APIs & WebSockets",
+				level: 88
+			},
+			{
+				name: "Generative AI / LLMs",
+				level: 82
+			},
+			{
+				name: "AI Agents & LiveKit",
+				level: 78
+			},
+			{
+				name: "JWT / Auth & Security",
+				level: 82
+			}
+		]
+	},
+	{
+		category: "Databases & Cloud",
+		icon: "🗄️",
+		color: "#a855f7",
+		items: [
+			{
+				name: "Supabase (Postgres/Auth)",
+				level: 88
+			},
+			{
+				name: "PostgreSQL / SQLite",
+				level: 84
+			},
+			{
+				name: "Render & Vercel",
+				level: 85
+			},
+			{
+				name: "Git & GitHub",
+				level: 92
+			},
+			{
+				name: "Pandas / Statsmodels",
+				level: 74
+			},
+			{
+				name: "E&TC Fundamentals",
+				level: 80
+			}
+		]
+	}
+];
+export const featuredCaseStudies = [
+	{
+		id: "oceanstream",
+		rank: "01",
+		title: "OceanStream",
+		subtitle: "Ocean Data Visualization & Scientific Computing",
+		category: "Scientific Computing · 3D Visualization",
+		color: "#06b6d4",
+		gradient: "linear-gradient(135deg, #06b6d4 0%, #0284c7 100%)",
+		github: links.oceanstreamRepo,
+		demo: links.oceanstreamDemo,
+		tech: [
+			"React",
+			"CesiumJS",
+			"Three.js",
+			"FastAPI",
+			"Python",
+			"Zarr",
+			"WebSockets",
+			"Copernicus API"
+		],
+		problem: "Large-scale oceanographic datasets (Copernicus Marine physics/BGC grids and Argo/BGC-Argo float profiles) are multi-dimensional, slow to query directly from origin APIs, and difficult to explore interactively at global scale in a browser.",
+		solution: "Engineered a tiered data-streaming and visualization platform with transparent dataset routing between forecast and multiyear archives, multi-tier caching (L1 RAM -> L2 Zarr on disk -> L3 origin fetch), and progressive WebSocket delivery into an interactive 3D ocean globe.",
+		architecture: "React + CesiumJS / Three.js / Leaflet visualization frontend communicating over REST and WebSocket endpoints (/ocean/point, /ocean/snapshot, /ocean/timeline, /argo/nearest) with a FastAPI backend backed by L1 in-memory TTL cache and L2 Zarr stores (phy_data.zarr, bgc_data.zarr, argo_data.zarr).",
+		contribution: "Contributed to the ocean-data exploration interface, API integration workflows for spatial point queries, depth profiles, and timeline visualizations, and deployment setup.",
+		challenges: "Balancing responsive sub-second UX with heavy upstream Copernicus/Argo fetches by handling cache-miss states (FETCHING) asynchronously without blocking interactive requests, while coordinating 3D globe rendering layers."
+	},
+	{
+		id: "skill-bharat",
+		rank: "02",
+		title: "Skill Bharat — AI-LMIS",
+		subtitle: "AI-Enabled Labour Market Intelligence System (SIH 2026 · PS 26246)",
+		category: "AI / Data Analytics · MSDE",
+		color: "#f97316",
+		gradient: "linear-gradient(135deg, #f97316 0%, #10b981 100%)",
+		github: links.skillBharatRepo,
+		demo: links.skillBharatDemo,
+		tech: [
+			"Python",
+			"FastAPI",
+			"SQLite",
+			"SQLAlchemy",
+			"Statsmodels",
+			"Pandas",
+			"NumPy",
+			"SciPy",
+			"React",
+			"TypeScript",
+			"Vite"
+		],
+		problem: "Skill-training capacity across districts often misaligns with shifting regional labour demand, leading to simultaneous skill shortages in high-growth occupations and oversupply in saturated trades.",
+		solution: "Built a two-phase Labour Market Intelligence & decision-support system for Smart India Hackathon 2026 (PS 26246, MSDE) that computes weighted demand indices, generates 12-month Holt-Winters ETS forecasts, scores district/occupation gaps, and recommends deterministic training-seat adjustments.",
+		architecture: "Phase 1 (Completed): Python/FastAPI backend, SQLite + SQLAlchemy schema, idempotent synthetic seed generator (4 pilot states, 24 districts, 10 sectors, 60 occupations), forecasting & alert pipelines, CSV exports, and pytest suite. Phase 2 (Frontend): React + TypeScript + Vite dashboard running in standalone mock/demo mode on Vercel (VITE_USE_MOCK) with i18n and Recharts visualizations; external PLFS/NCS/e-Shram source connectors are adapter stubs backed by synthetic data.",
+		contribution: "Co-developed the full-stack architecture, data-pipeline documentation, and Phase 2 React/TypeScript dashboard integration for SIH 2026.",
+		challenges: "Maintaining strict transparency between verified synthetic simulation data and real-world government data feeds while delivering actionable forecasting bounds (80% prediction intervals) and responsive district drilldowns."
+	},
+	{
+		id: "notepilot-ai",
+		rank: "03",
+		title: "NotePilot AI",
+		subtitle: "AI Lecture Summarization & Knowledge Platform",
+		category: "Applied AI · EdTech",
+		color: "#38bdf8",
+		gradient: "linear-gradient(135deg, #38bdf8 0%, #8b5cf6 100%)",
+		github: links.notepilotRepo,
+		demo: links.notepilotDemo,
+		tech: [
+			"React",
+			"TypeScript",
+			"Vite",
+			"Tailwind CSS",
+			"Node.js",
+			"Express.js",
+			"Supabase",
+			"OpenRouter AI"
+		],
+		problem: "Students spend hours manually transcribing lectures, organizing fragmented PDFs/videos, and converting raw material into structured revision notes, flashcards, and exam practice.",
+		solution: "Designed a student-focused AI knowledge platform structured around a Transcript Acquisition Engine (TAE) and a Knowledge Engine that transform lecture recordings, PDFs, and chapters into structured smart notes, flashcards, mind maps, quizzes, and exam revision sheets.",
+		architecture: "React + TypeScript + Vite + Tailwind/Shadcn UI frontend connected to an Express.js modular backend (acquisition, media, processors, repositories, prompts) with Supabase authentication/storage/migrations and AI service integrations (OpenRouter, Whisper, Hugging Face).",
+		contribution: "Designed the Transcript Acquisition Engine (TAE) and Knowledge Engine architecture, built the React + TypeScript + Vite frontend, and integrated Supabase authentication (active development).",
+		challenges: "Orchestrating multi-format educational inputs cleanly through a modular acquisition-to-knowledge pipeline while keeping auth, storage, and LLM prompt outputs consistent and fast for students."
+	}
+];
+export const architectureSystems = [
+	{
+		id: "oceanstream",
+		name: "OceanStream",
+		badge: "Scientific Data Pipeline",
+		color: "#06b6d4",
+		repo: links.oceanstreamRepo,
+		summary: "Three-tier caching & dataset-routing architecture serving global ocean physics and biogeochemical variables over REST & WebSockets.",
+		layers: [
+			{
+				stage: "01 · Client Visualization",
+				title: "3D Ocean Globe & Spatial Explorer",
+				status: "implemented",
+				tech: "React · CesiumJS · Three.js · Leaflet · Chart.js",
+				details: "Interactive globe/map viewport, click-to-query ocean coordinates, depth profiles, and time-series charts."
+			},
+			{
+				stage: "02 · API & Streaming Gateway",
+				title: "FastAPI REST & Progressive WebSocket",
+				status: "implemented",
+				tech: "FastAPI · Uvicorn · WebSockets (/ocean/point, /snapshot, /timeline, /argo/*)",
+				details: "Handles spatial bounding boxes, Argo nearest-float lookups, and non-blocking FETCHING -> streamed updates."
+			},
+			{
+				stage: "03 · Cache & Storage Hierarchy",
+				title: "L1 RAM Cache → L2 Zarr Disk Stores",
+				status: "implemented",
+				tech: "In-Memory TTL (5 min, <1ms) · Zarr (phy_data, bgc_data, argo_data)",
+				details: "Serves cached physics, BGC, and Argo profiles at 5–25ms from local Zarr stores before hitting origin APIs."
+			},
+			{
+				stage: "04 · Origin Routing",
+				title: "Copernicus Marine & Argo Dataset Router",
+				status: "implemented",
+				tech: "copernicusmarine · argopy · erddapy · xarray",
+				details: "Transparently routes recent dates to Analysis/Forecast products and older dates (>~13 months) to Multiyear archives."
+			}
+		]
+	},
+	{
+		id: "skill-bharat",
+		name: "Skill Bharat — AI-LMIS",
+		badge: "SIH 2026 · PS 26246",
+		color: "#f97316",
+		repo: links.skillBharatRepo,
+		summary: "Decoupled two-phase labour market intelligence architecture separating the FastAPI forecasting backend from the React/TS dashboard.",
+		layers: [
+			{
+				stage: "01 · Phase 2 Dashboard UI",
+				title: "Skill India Analytics Frontend",
+				status: "demo",
+				tech: "React · TypeScript · Vite · Recharts · i18next",
+				details: "Interactive Overview, Gaps, Alerts, Recommendations, and State/District drilldowns. Runs in standalone mock mode (VITE_USE_MOCK) on Vercel."
+			},
+			{
+				stage: "02 · Phase 1 API & Auth",
+				title: "FastAPI Modular Router & PIN Gate",
+				status: "implemented",
+				tech: "FastAPI · JWT Bearer Auth · Streaming CSV Exports",
+				details: "Completed REST endpoints (/api/summary, /api/gaps, /api/forecast, /api/alerts, /api/recommendations) tested via pytest."
+			},
+			{
+				stage: "03 · Forecasting & Gap Engines",
+				title: "Demand Index, Holt-Winters & Seat Engine",
+				status: "implemented",
+				tech: "Statsmodels ETS · Pandas · NumPy · SciPy · SQLite/SQLAlchemy",
+				details: "12-month forecasts with 80% intervals, 0–100 severity scoring, early-warning alerts, and deterministic seat reallocation rules."
+			},
+			{
+				stage: "04 · External Data Connectors",
+				title: "PLFS, NCS, e-Shram & PMKVY Adapters",
+				status: "planned",
+				tech: "Modular Connector Interfaces · Synthetic Simulation Seed",
+				details: "Currently backed by an idempotent synthetic seed generator (4 states, 24 districts, 60 occupations); live official government feeds are planned."
+			}
+		]
+	},
+	{
+		id: "notepilot-ai",
+		name: "NotePilot AI",
+		badge: "TAE + Knowledge Engine",
+		color: "#38bdf8",
+		repo: links.notepilotRepo,
+		summary: "Modular lecture-acquisition and structured knowledge-generation architecture (actively under development).",
+		layers: [
+			{
+				stage: "01 · Frontend Workspace",
+				title: "React + TypeScript Study Studio",
+				status: "implemented",
+				tech: "React · TypeScript · Vite · Tailwind CSS · Shadcn UI",
+				details: "Student interface with Supabase authentication, lecture upload/input flows, smart notes, flashcards, mind maps, and quizzes."
+			},
+			{
+				stage: "02 · Transcript Acquisition Engine (TAE)",
+				title: "Media & Source Ingestion Pipeline",
+				status: "demo",
+				tech: "Express.js · backend/src/acquisition & media · Whisper",
+				details: "Extracts and normalizes transcripts from lecture audio, video, and document sources for downstream processing."
+			},
+			{
+				stage: "03 · Knowledge Engine",
+				title: "Structured Learning Generator",
+				status: "demo",
+				tech: "backend/src/processors · OpenRouter · Hugging Face",
+				details: "Transforms raw transcripts via curated prompt templates into structured notes, flashcards, quizzes, and exam revision sheets."
+			},
+			{
+				stage: "04 · Persistence Layer",
+				title: "Supabase Postgres & Migrations",
+				status: "implemented",
+				tech: "Supabase Auth · PostgreSQL · Storage · SQL Migrations",
+				details: "Manages authenticated user sessions, uploaded study assets, and persisted generated study modules."
+			}
+		]
+	},
+	{
+		id: "bucky-ai",
+		name: "BUCKY AI",
+		badge: "Real-Time Voice Agent",
+		color: "#00d4ff",
+		repo: links.buckyRepo,
+		summary: "Low-latency WebRTC voice-to-voice assistant architecture bridging a Next.js UI with a Python LiveKit + Gemini Realtime agent.",
+		layers: [
+			{
+				stage: "01 · Voice Client UI",
+				title: "Next.js + LiveKit React Interface",
+				status: "implemented",
+				tech: "Next.js 15 · React 19 · TypeScript · @livekit/components-react",
+				details: "Deployed on Vercel; provides one-click 'Talk to BUCKY' session controls and real-time audio visualization."
+			},
+			{
+				stage: "02 · Realtime Transport",
+				title: "LiveKit Cloud WebRTC / WebSocket",
+				status: "implemented",
+				tech: "LiveKit Agents · LiveKit Server SDK",
+				details: "Streams bidirectional low-latency audio with interruptible barge-in response handling."
+			},
+			{
+				stage: "03 · Cognitive Voice Agent",
+				title: "Python Agent + Gemini Realtime",
+				status: "implemented",
+				tech: "Python (Bucky_Backend/agent2.py) · Google Gemini Realtime · Render",
+				details: "Orchestrates speech-to-speech reasoning, system prompts, and low-latency response generation."
+			},
+			{
+				stage: "04 · Memory & Tool Execution",
+				title: "Mem0 Memory & Action Tools",
+				status: "implemented",
+				tech: "Mem0 (Conmemory.py) · Google Search · Weather · Windows Control (local)",
+				details: "Persists conversational context across sessions and invokes web/weather tools (desktop control available in local mode)."
+			}
+		]
+	}
+];
+export const journeyMilestones = [
+	{
+		period: "2024 — Present (Expected 2028)",
+		badge: "Education",
+		title: "B.Tech in Electronics & Telecommunication Engineering",
+		organization: "Yeshwantrao Chavan College of Engineering (YCCE), Nagpur",
+		color: "#00d4ff",
+		description: "Currently in 5th semester maintaining a 9.0/10 CGPA. Building strong engineering and problem-solving fundamentals while bridging E&TC hardware intuition with full-stack software and applied AI.",
+		tags: [
+			"9.0 / 10 CGPA",
+			"5th Semester",
+			"E&TC Engineering"
+		]
+	},
+	{
+		period: "Full-Stack Foundations",
+		badge: "Core Systems",
+		title: "CampusFlow & CircuitForge — Academic & Hardware Collaboration",
+		organization: "End-to-End Web Platforms",
+		color: "#a855f7",
+		description: "Built role-based academic and electronics project portals (Admin, Teacher, Student workflows, teacher-invitation flows, deliverables tracking) using React, TypeScript, Node.js, Express, PostgreSQL, and Supabase.",
+		tags: [
+			"React",
+			"Express.js",
+			"Supabase",
+			"Vercel & Render"
+		]
+	},
+	{
+		period: "Applied AI & Agents",
+		badge: "AI Systems",
+		title: "BUCKY AI & NotePilot AI — Voice Agents & Learning Pipelines",
+		organization: "Generative AI Engineering",
+		color: "#38bdf8",
+		description: "Built BUCKY AI (Python + LiveKit + Gemini Realtime + Mem0 voice assistant deployed on Render/Vercel) and designed NotePilot AI's Transcript Acquisition Engine (TAE) and Knowledge Engine architecture.",
+		tags: [
+			"Python",
+			"LiveKit",
+			"Gemini Realtime",
+			"OpenRouter AI"
+		]
+	},
+	{
+		period: "Smart India Hackathon (2× Attempts)",
+		badge: "Hackathon Milestone",
+		title: "Two-Time SIH Participant & 2× Internal Hackathon Qualifier",
+		organization: "Smart India Hackathon (SIH)",
+		color: "#f97316",
+		description: "Cleared the college-level internal hackathon in both SIH attempts. Built MUSE AI (SIH1648 — AI Museum Concierge & Ticketing) and Skill Bharat AI-LMIS (SIH 2026 PS 26246 · MSDE forecasting & seat-allocation system).",
+		tags: [
+			"SIH Qualifier (2×)",
+			"SIH26246 · MSDE",
+			"FastAPI & Statsmodels"
+		]
+	},
+	{
+		period: "Scientific Computing & DSA",
+		badge: "Continuous Growth",
+		title: "OceanStream & Daily Algorithmic Problem Solving",
+		organization: "Scientific Visualization & LeetCode / GitHub",
+		color: "#10b981",
+		description: "Contributed to OceanStream (Copernicus Marine + Argo floats + tiered RAM/Zarr caching + 3D Cesium globe) while continuously sharpening DSA in Python/C++ on LeetCode and shipping on GitHub.",
+		tags: [
+			"OceanStream",
+			"Zarr & WebSockets",
+			"DSA (Python / C++)"
+		]
+	}
+];
+export const projects = [
+	{
+		id: "oceanstream",
+		title: "OceanStream",
+		subtitle: "Ocean Data Visualization & Scientific Computing",
+		description: "A high-performance ocean-data visualization and exploration platform engineered for large-scale oceanographic datasets, integrating Copernicus Marine routing, Argo/BGC-Argo floats, tiered RAM/Zarr caching, and progressive WebSocket streaming.",
+		tech: [
+			"React",
+			"CesiumJS",
+			"Three.js",
+			"FastAPI",
+			"Zarr",
+			"WebSockets"
+		],
+		color: "#06b6d4",
+		secondaryColor: "#0284c7",
+		gradient: "linear-gradient(135deg, #06b6d4 0%, #0284c7 55%, #0f172a 100%)",
+		github: links.oceanstreamRepo,
+		demo: links.oceanstreamDemo,
+		featured: true,
+		category: "Ocean Data / Scientific",
+		filterGroup: "data-ai",
+		visualType: "ocean",
+		icon: "🌊",
+		status: "live",
+		highlights: [
+			"Transparent Copernicus Marine dataset routing across forecast and multiyear historical archives",
+			"Core Argo and BGC-Argo float profile integration (temperature, salinity, currents, sea level, oxygen, chlorophyll)",
+			"Three-tier caching architecture: L1 RAM (<1ms) -> L2 Zarr on disk (5-25ms) -> L3 origin fetch",
+			"Progressive WebSocket streaming with spatial point queries, bounding-box snapshots, and timelines"
+		]
+	},
+	{
+		id: "skill-bharat",
+		title: "Skill Bharat — AI-LMIS",
+		subtitle: "AI-Enabled Labour Market Intelligence System",
+		description: "Smart India Hackathon 2026 (SIH26246 · MSDE) decision-support platform connecting labour-market demand signals with skill-training supply to forecast 12-month gaps, detect shortages/oversupply, and guide training-seat allocation.",
+		tech: [
+			"Python",
+			"FastAPI",
+			"SQLite",
+			"SQLAlchemy",
+			"Statsmodels",
+			"Pandas",
+			"React",
+			"TypeScript",
+			"Vite"
+		],
+		color: "#f97316",
+		secondaryColor: "#10b981",
+		gradient: "linear-gradient(135deg, #f97316 0%, #0ea5e9 55%, #10b981 100%)",
+		github: links.skillBharatRepo,
+		demo: links.skillBharatDemo,
+		featured: true,
+		category: "AI / Data Analytics · SIH26246",
+		filterGroup: "data-ai",
+		visualType: "workforce",
+		icon: "📊",
+		status: "live",
+		metaBadge: "SIH 2026 · MSDE",
+		highlights: [
+			"Demand index pipeline, Holt-Winters 12-month forecasting (Statsmodels/SciPy), and district/occupation gap scoring",
+			"Early-warning shortage/oversupply alerts and deterministic training-seat allocation recommendations",
+			"REST API with FastAPI, SQLite + SQLAlchemy, CSV exports, and PIN-gated demo authentication"
+		],
+		implementationStatus: {
+			completed: "Phase 1 backend & analytics engine (FastAPI, SQLite/SQLAlchemy, synthetic data pipeline across 4 pilot states & 24 districts, Holt-Winters forecasting, alerts, seat recommendations, pytest suite) and Phase 2 React/Vite/TypeScript dashboard UI.",
+			partial: "Deployed Vercel frontend runs in standalone mock/demo mode (VITE_USE_MOCK) when not paired with a live FastAPI backend instance.",
+			planned: "External government source connectors (PLFS, NCS, e-Shram, PMKVY) are modular adapter interfaces backed by synthetic simulation data rather than live official feeds."
+		}
+	},
+	{
+		id: "notepilot-ai",
+		title: "NotePilot AI",
+		subtitle: "AI Lecture Summarization & Study Platform",
+		description: "AI-powered student lecture summarization and knowledge management platform (In Progress) with a Transcript Acquisition Engine (TAE) and Knowledge Engine transforming lectures, PDFs, and videos into notes, flashcards, mind maps, and quizzes.",
+		tech: [
+			"React",
+			"TypeScript",
+			"Vite",
+			"Tailwind CSS",
+			"Node.js",
+			"Express",
+			"Supabase",
+			"OpenRouter AI"
+		],
+		color: "#38bdf8",
+		secondaryColor: "#8b5cf6",
+		gradient: "linear-gradient(135deg, #38bdf8 0%, #8b5cf6 100%)",
+		github: links.notepilotRepo,
+		demo: links.notepilotDemo,
+		featured: true,
+		category: "AI / EdTech",
+		filterGroup: "data-ai",
+		visualType: "notes",
+		icon: "📝",
+		status: "live",
+		highlights: [
+			"Designed Transcript Acquisition Engine (TAE) and Knowledge Engine pipeline",
+			"Built React, Vite, and TypeScript frontend with Supabase authentication",
+			"Generates smart notes, flashcard decks, mind maps, quizzes, and exam revision sheets"
+		]
+	},
+	{
+		id: "bucky-ai",
+		title: "BUCKY AI",
+		subtitle: "Real-Time Voice AI Assistant",
+		description: "Python-based voice AI assistant powered by LiveKit Agents and Google Gemini Realtime, featuring low-latency speech-to-speech interaction, interruptible barge-in responses, Mem0 persistent memory, and tool calling.",
+		tech: [
+			"Python",
+			"LiveKit",
+			"Gemini Realtime",
+			"Next.js",
+			"TypeScript",
+			"Mem0",
+			"Render"
+		],
+		color: "#00d4ff",
+		secondaryColor: "#3b82f6",
+		gradient: "linear-gradient(135deg, #00d4ff 0%, #2563eb 100%)",
+		github: links.buckyRepo,
+		demo: links.buckyDemo,
+		featured: true,
+		category: "AI / Voice",
+		filterGroup: "data-ai",
+		visualType: "voice",
+		icon: "🦾",
+		status: "live",
+		highlights: [
+			"Python voice-assistant prototype using LiveKit with backend deployed on Render",
+			"Low-latency WebRTC speech-to-speech conversations via Gemini Realtime",
+			"Long-term conversational memory via Mem0 and web/weather tool execution"
+		]
+	},
+	{
+		id: "campusflow",
+		title: "CampusFlow",
+		subtitle: "Full-Stack Academic Management Platform",
+		description: "Role-based college platform connecting students, teachers, and administrators with separate workflows, teacher-invitation functionality, AI-assisted evaluation via OpenRouter, and Supabase + PostgreSQL deployed on Vercel and Render.",
+		tech: [
+			"React",
+			"TypeScript",
+			"Tailwind CSS",
+			"Node.js",
+			"Express",
+			"Supabase",
+			"PostgreSQL"
+		],
+		color: "#a855f7",
+		secondaryColor: "#7c3aed",
+		gradient: "linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)",
+		github: links.campusflowRepo,
+		demo: links.campusflow,
+		featured: true,
+		category: "Full Stack",
+		filterGroup: "fullstack",
+		visualType: "campus",
+		icon: "🎓",
+		status: "live",
+		highlights: [
+			"Separate Admin, Teacher, and Student role-based workflows",
+			"Implemented teacher-invitation onboarding functionality",
+			"Deployed full-stack architecture across Vercel and Render with Supabase"
+		]
+	},
+	{
+		id: "muse-ai",
+		title: "MUSE AI",
+		subtitle: "Museum Discovery & Cultural Travel Platform",
+		description: "AI-concierge web platform and museum ticketing assistant (SIH1648) helping visitors discover museums, plan cultural journeys, check ticket availability, and complete bookings.",
+		tech: [
+			"React",
+			"TypeScript",
+			"Node.js",
+			"Express",
+			"Gemini AI",
+			"Supabase",
+			"Razorpay"
+		],
+		color: "#f59e0b",
+		secondaryColor: "#ec4899",
+		gradient: "linear-gradient(135deg, #f59e0b 0%, #ec4899 100%)",
+		github: links.museRepo,
+		demo: null,
+		featured: false,
+		category: "AI / Ticketing",
+		filterGroup: "data-ai",
+		visualType: "muse",
+		icon: "🏛️",
+		status: "live",
+		highlights: [
+			"Conversational AI museum discovery, comparison, and cultural itinerary planning",
+			"End-to-end ticket availability, Razorpay payment flow, and digital QR ticket generation",
+			"Built with Gemini AI, MCP trip tools, Express, and Supabase"
+		]
+	},
+	{
+		id: "circuitforge",
+		title: "CircuitForge",
+		subtitle: "Electronics Project Collaboration & Submission Platform",
+		description: "Electronics project collaboration and submission platform for engineering students—streamlining project intake, student-admin review workflows, progress tracking, and deliverable handoff with React, Express, and Supabase.",
+		tech: [
+			"React",
+			"Vite",
+			"Tailwind CSS",
+			"Node.js",
+			"Express",
+			"Supabase",
+			"JWT"
+		],
+		color: "#10b981",
+		secondaryColor: "#00d4ff",
+		gradient: "linear-gradient(135deg, #10b981 0%, #0ea5e9 100%)",
+		github: links.circuitforgeRepo,
+		demo: links.circuitforgeDemo,
+		featured: false,
+		category: "Full Stack / Hardware",
+		filterGroup: "fullstack",
+		visualType: "circuit",
+		icon: "⚡",
+		status: "live",
+		highlights: [
+			"Student portal for electronics project submissions, authentication, and status tracking",
+			"Admin review workflow for managing submissions, deliverables, and progress updates",
+			"Express REST API with Multer file handling, JWT auth, and Supabase backend services"
+		]
+	},
+	{
+		id: "cricpulsex",
+		title: "CricPulseX",
+		subtitle: "Real-Time Cricket Analytics Platform",
+		description: "A real-time cricket analytics platform delivering live scores, player statistics, match insights, and data-rich dashboard visualizations powered by responsive APIs and WebSockets.",
+		tech: [
+			"React",
+			"Node.js",
+			"Express",
+			"Cricket API",
+			"WebSockets"
+		],
+		color: "#00d4ff",
+		secondaryColor: "#0ea5e9",
+		gradient: "linear-gradient(135deg, #00d4ff 0%, #0ea5e9 100%)",
+		github: links.cricpulsexRepo,
+		demo: null,
+		featured: false,
+		category: "Full Stack",
+		filterGroup: "fullstack",
+		visualType: "pulse",
+		icon: "🏏",
+		status: "live"
+	},
+	{
+		id: "shield",
+		title: "SHIELD",
+		subtitle: "AI Developer Security & Code Intelligence",
+		description: "An upcoming AI-powered developer security and code intelligence concept designed to scan repositories for vulnerabilities, suggest hardened patterns, and surface real-time codebase threat insights.",
+		tech: [
+			"React",
+			"Python",
+			"FastAPI",
+			"OpenAI",
+			"Docker"
+		],
+		color: "#ef4444",
+		secondaryColor: "#dc2626",
+		gradient: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)",
+		github: null,
+		demo: null,
+		featured: false,
+		category: "AI / Security",
+		filterGroup: "data-ai",
+		visualType: "shield",
+		icon: "🛡️",
+		status: "future"
+	}
+];
+export const navLinks = [
+	{
+		label: "Home",
+		href: "#hero"
+	},
+	{
+		label: "About",
+		href: "#about"
+	},
+	{
+		label: "Projects",
+		href: "#projects"
+	},
+	{
+		label: "Activity",
+		href: "#activity"
+	},
+	{
+		label: "Journey",
+		href: "#journey"
+	},
+	{
+		label: "Résumé",
+		href: "#resume"
+	},
+	{
+		label: "Contact",
+		href: "#contact"
+	}
+];
+export const socialLinks = [
+	{
+		label: "GitHub",
+		href: links.github,
+		icon: "github"
+	},
+	{
+		label: "LinkedIn",
+		href: links.linkedin,
+		icon: "linkedin"
+	},
+	{
+		label: "LeetCode",
+		href: links.leetcode,
+		icon: "leetcode"
+	},
+	{
+		label: "Email",
+		href: links.mailto,
+		icon: "mail"
+	}
+];
+export const mindsetValues = [
+	{
+		icon: "🛡️",
+		title: "Discipline",
+		subtitle: "Captain America",
+		description: "No shortcuts. No excuses. Code written with intention, tested with rigor, delivered with pride.",
+		color: "#00d4ff",
+		accent: "cap"
+	},
+	{
+		icon: "⚡",
+		title: "Innovation",
+		subtitle: "Tony Stark",
+		description: "Push boundaries. Think three moves ahead. Build systems that didn't exist yesterday.",
+		color: "#ef4444",
+		accent: "stark"
+	},
+	{
+		icon: "🔄",
+		title: "Consistency",
+		subtitle: "The Foundation",
+		description: "Greatness isn't a moment. It's showing up every day, shipping every week, improving every sprint.",
+		color: "#a855f7",
+		accent: "neutral"
+	},
+	{
+		icon: "🏗️",
+		title: "Builder Mindset",
+		subtitle: "Real Execution",
+		description: "I don't just plan. I prototype, iterate, and ship. Ideas without execution are just dreams.",
+		color: "#f59e0b",
+		accent: "neutral"
+	}
+];
+export const codeSnippet = `// Bhuvan's developer philosophy 🚀
+const developer = {
+  name: "Bhuvan Warshe",
+  background: "B.Tech E&TC · YCCE (9.0 CGPA)",
+  stack: ["Python", "React", "TypeScript", "FastAPI"],
+  currentlyBuilding: "AI & full-stack systems",
+  philosophy: "Build it right, not just fast",
+  
+  async solve(problem) {
+    const plan = this.architect(problem);
+    const code = await this.build(plan);
+    const result = this.ship(code.tested());
+    return result; // always production-ready
+  },
+  
+  values: {
+    code: "clean & purposeful",
+    systems: "scalable & resilient",
+    mindset: "Tony's innovation + Cap's discipline",
+  }
+};
+
+developer.solve("your next big challenge");
+`;
+
+//# sourceMappingURL=data:application/json;base64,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TSxNQUFNO0VBQ1osU0FDRTtFQUNGLFFBQVE7R0FDTjtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRjtFQUNGO0NBQ0Q7RUFDRSxJQUFJO0VBQ0osTUFBTTtFQUNOLE9BQU87RUFDUCxPQUFPO0VBQ1AsTUFBTSxNQUFNO0VBQ1osU0FDRTtFQUNGLFFBQVE7R0FDTjtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRjtFQUNGO0NBQ0Q7RUFDRSxJQUFJO0VBQ0osTUFBTTtFQUNOLE9BQU87RUFDUCxPQUFPO0VBQ1AsTUFBTSxNQUFNO0VBQ1osU0FDRTtFQUNGLFFBQVE7R0FDTjtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFBUTtJQUNSLE1BQU07SUFDTixTQUFTO0lBQ1Y7R0FDRDtJQUNFLE9BQU87SUFDUCxPQUFPO0lBQ1AsUUFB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UCxVQUFVO0VBQ1YsYUFBYTtFQUNiLE9BQU87RUFDUCxRQUFRO0VBQ1Q7Q0FDRjtBQUVELE9BQU8sTUFBTSxjQUFjIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbInBvcnRmb2xpb0RhdGEuanMiXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiLy8g4pSA4pSA4pSAIFBvcnRmb2xpbyBEYXRhIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgFxuLy8gQ2VudHJhbGl6ZWQsIHZlcmlmaWVkIGRhdGFzZXQgZm9yIEJodXZhbiBXYXJzaGUncyBwb3J0Zm9saW9cbmltcG9ydCB7IGxpbmtzIH0gZnJvbSAnLi9saW5rcyc7XG5cbmV4cG9ydCBjb25zdCBwZXJzb25hbEluZm8gPSB7XG4gIG5hbWU6IFwiQmh1dmFuIFdhcnNoZVwiLFxuICByb2xlOiBcIkZ1bGwgU3RhY2sgRGV2ZWxvcGVyXCIsXG4gIGVkdWNhdGlvbjogXCJCLlRlY2gsIEVsZWN0cm9uaWNzICYgVGVsZWNvbW11bmljYXRpb24gRW5naW5lZXJpbmcgwrcgWUNDRSwgTmFncHVyXCIsXG4gIGNncGE6IFwiOS4wIC8gMTBcIixcbiAgc2VtZXN0ZXI6IFwiNXRoIFNlbWVzdGVyIMK3IEV4cGVjdGVkIDIwMjhcIixcbiAgdGFnbGluZTogXCJJIGJ1aWxkIHJlYWwgc3lzdGVtcywgbm90IGp1c3QgcHJvamVjdHMuXCIsXG4gIGVtYWlsOiBsaW5rcy5lbWFpbCxcbiAgcGhvbmU6IGxpbmtzLnBob25lLFxuICBsb2NhdGlvbjogXCJOYWdwdXIsIE1haGFyYXNodHJhLCBJbmRpYVwiLFxuICBnaXRodWI6IGxpbmtzLmdpdGh1YixcbiAgbGlua2VkaW46IGxpbmtzLmxpbmtlZGluLFxuICBsZWV0Y29kZTogbGlua3MubGVldGNvZGUsXG4gIHR3aXR0ZXI6IFwiaHR0cHM6Ly90d2l0dGVyLmNvbS9iaHV2YW53YXJzaGVcIixcbiAgcmVzdW1lOiBsaW5rcy5yZXN1bWUsXG4gIHJlc3VtZUZpbGVuYW1lOiBsaW5rcy5yZXN1bWVGaWxlbmFtZSxcbiAgYXZhdGFyOiBudWxsLFxuICBiaW86IFtcbiAgICBcIkknbSBCaHV2YW4gV2Fyc2hlIOKAlCBhbiBFbGVjdHJvbmljcyAmIFRlbGVjb21tdW5pY2F0aW9uIEVuZ2luZWVyaW5nIHN0dWRlbnQgYXQgWWVzaHdhbnRyYW8gQ2hhdmFuIENvbGxlZ2Ugb2YgRW5naW5lZXJpbmcgKFlDQ0UpLCBOYWdwdXIgKDkuMC8xMCBDR1BBLCA1dGggc2VtZXN0ZXIpIHdpdGggaGFuZHMtb24gZXhwZXJpZW5jZSBidWlsZGluZyBmdWxsLXN0YWNrIGFuZCBBSS1lbmFibGVkIGFwcGxpY2F0aW9ucy5cIixcbiAgICBcIkludGVyZXN0ZWQgaW4gYXBwbGllZCBBSSwgR2VuZXJhdGl2ZSBBSSwgYW5kIHNjYWxhYmxlIHNvZnR3YXJlIGFyY2hpdGVjdHVyZSwgbXkgcHJvamVjdCB3b3JrIHNwYW5zIFJlYWN0L1R5cGVTY3JpcHQgd2ViIHBsYXRmb3JtcywgUHl0aG9uICYgRmFzdEFQSSBzZXJ2aWNlcywgdm9pY2UtYXNzaXN0YW50IHdvcmtmbG93cywgYW5kIGRhdGEgdmlzdWFsaXphdGlvbiBwaXBlbGluZXMuIFNlZWtpbmcgZW5naW5lZXJpbmcgJiBBSS9NTCBvcHBvcnR1bml0aWVzIHdoZXJlIEkgY2FuIHNoaXAgZGVwZW5kYWJsZSwgcmVhbC13b3JsZCBzeXN0ZW1zLlwiLFxuICBdLFxuICBzdGF0czogW1xuICAgIHsgbGFiZWw6IFwiQ0dQQSAoWUNDRSlcIiwgdmFsdWU6IFwiOS4wXCIgfSxcbiAgICB7IGxhYmVsOiBcIlNJSCBJbnRlcm5hbCBRdWFsaWZpZXNcIiwgdmFsdWU6IFwiMsOXXCIgfSxcbiAgICB7IGxhYmVsOiBcIkNvcmUgUHJvamVjdHNcIiwgdmFsdWU6IFwiOVwiIH0sXG4gICAgeyBsYWJlbDogXCJDdXJyZW50IFNlbWVzdGVyXCIsIHZhbHVlOiBcIjV0aFwiIH0sXG4gIF0sXG59O1xuXG5leHBvcnQgY29uc3QgcmVzdW1lTWV0YWRhdGEgPSB7XG4gIGZpbGVVcmw6IGxpbmtzLnJlc3VtZSxcbiAgZmlsZU5hbWU6IGxpbmtzLnJlc3VtZUZpbGVuYW1lLFxuICBjYW5kaWRhdGVOYW1lOiBcIkJodXZhbiBXYXJzaGVcIixcbiAgZGVncmVlOiBcIkIuVGVjaCwgRWxlY3Ryb25pY3MgJiBUZWxlY29tbXVuaWNhdGlvbiBFbmdpbmVlcmluZ1wiLFxuICBpbnN0aXR1dGlvbjogXCJZZXNod2FudHJhbyBDaGF2YW4gQ29sbGVnZSBvZiBFbmdpbmVlcmluZyAoWUNDRSksIE5hZ3B1clwiLFxuICBncmFkdWF0aW9uOiBcIkV4cGVjdGVkIDIwMjhcIixcbiAgY2dwYTogXCI5LjAvMTBcIixcbiAgc2VtZXN0ZXI6IFwiQ3VycmVudGx5IGluIDV0aCBzZW1lc3RlclwiLFxuICBsb2NhdGlvbjogXCJOYWdwdXIsIE1haGFyYXNodHJhXCIsXG4gIGZvY3VzOiBcIkFwcGxpZWQgQUksIEdlbmVyYXRpdmUgQUksIEZ1bGwtU3RhY2sgU3lzdGVtcyAmIEFQSSBTZXJ2aWNlc1wiLFxuICBhY2hpZXZlbWVudHM6IFtcbiAgICBcIlR3by10aW1lIHBhcnRpY2lwYW50IGluIFNtYXJ0IEluZGlhIEhhY2thdGhvbiAoU0lIKS5cIixcbiAgICBcIkNsZWFyZWQgdGhlIGNvbGxlZ2UtbGV2ZWwgaW50ZXJuYWwgaGFja2F0aG9uIGluIGJvdGggU0lIIGF0dGVtcHRzLlwiLFxuICBdLFxufTtcblxuZXhwb3J0IGNvbnN0IHNraWxscyA9IFtcbiAge1xuICAgIGNhdGVnb3J5OiBcIlByb2dyYW1taW5nICYgQ29yZVwiLFxuICAgIGljb246IFwi8J+Su1wiLFxuICAgIGNvbG9yOiBcIiMwMGQ0ZmZcIixcbiAgICBpdGVtczogW1xuICAgICAgeyBuYW1lOiBcIlB5dGhvblwiLCBsZXZlbDogODggfSxcbiAgICAgIHsgbmFtZTogXCJKYXZhU2NyaXB0IChFUzYrKVwiLCBsZXZlbDogODggfSxcbiAgICAgIHsgbmFtZTogXCJUeXBlU2NyaXB0XCIsIGxldmVsOiA4MiB9LFxuICAgICAgeyBuYW1lOiBcIkMrK1wiLCBsZXZlbDogODAgfSxcbiAgICAgIHsgbmFtZTogXCJTUUxcIiwgbGV2ZWw6IDg0IH0sXG4gICAgICB7IG5hbWU6IFwiSFRNTDUgLyBDU1MzXCIsIGxldmVsOiA5MiB9LFxuICAgIF0sXG4gIH0sXG4gIHtcbiAgICBjYXRlZ29yeTogXCJGcm9udGVuZCAmIFVJXCIsXG4gICAgaWNvbjogXCLimpvvuI9cIixcbiAgICBjb2xvcjogXCIjMzhiZGY4XCIsXG4gICAgaXRlbXM6IFtcbiAgICAgIHsgbmFtZTogXCJSZWFjdC5qc1wiLCBsZXZlbDogOTAgfSxcbiAgICAgIHsgbmFtZTogXCJWaXRlIC8gTmV4dC5qc1wiLCBsZXZlbDogODQgfSxcbiAgICAgIHsgbmFtZTogXCJUYWlsd2luZCBDU1NcIiwgbGV2ZWw6IDg4IH0sXG4gICAgICB7IG5hbWU6IFwiRnJhbWVyIE1vdGlvblwiLCBsZXZlbDogNzggfSxcbiAgICAgIHsgbmFtZTogXCJSZWNoYXJ0cyAvIENlc2l1bUpTXCIsIGxldmVsOiA3NCB9LFxuICAgICAgeyBuYW1lOiBcIlJlc3BvbnNpdmUgVVhcIiwgbGV2ZWw6IDkwIH0sXG4gICAgXSxcbiAgfSxcbiAge1xuICAgIGNhdGVnb3J5OiBcIkJhY2tlbmQgJiBBcHBsaWVkIEFJXCIsXG4gICAgaWNvbjogXCLimpnvuI9cIixcbiAgICBjb2xvcjogXCIjZWY0NDQ0XCIsXG4gICAgaXRlbXM6IFtcbiAgICAgIHsgbmFtZTogXCJOb2RlLmpzICYgRXhwcmVzcy5qc1wiLCBsZXZlbDogODYgfSxcbiAgICAgIHsgbmFtZTogXCJGYXN0QVBJXCIsIGxldmVsOiA4MCB9LFxuICAgICAgeyBuYW1lOiBcIlJFU1QgQVBJcyAmIFdlYlNvY2tldHNcIiwgbGV2ZWw6IDg4IH0sXG4gICAgICB7IG5hbWU6IFwiR2VuZXJhdGl2ZSBBSSAvIExMTXNcIiwgbGV2ZWw6IDgyIH0sXG4gICAgICB7IG5hbWU6IFwiQUkgQWdlbnRzICYgTGl2ZUtpdFwiLCBsZXZlbDogNzggfSxcbiAgICAgIHsgbmFtZTogXCJKV1QgLyBBdXRoICYgU2VjdXJpdHlcIiwgbGV2ZWw6IDgyIH0sXG4gICAgXSxcbiAgfSxcbiAge1xuICAgIGNhdGVnb3J5OiBcIkRhdGFiYXNlcyAmIENsb3VkXCIsXG4gICAgaWNvbjogXCLwn5eE77iPXCIsXG4gICAgY29sb3I6IFwiI2E4NTVmN1wiLFxuICAgIGl0ZW1zOiBbXG4gICAgICB7IG5hbWU6IFwiU3VwYWJhc2UgKFBvc3RncmVzL0F1dGgpXCIsIGxldmVsOiA4OCB9LFxuICAgICAgeyBuYW1lOiBcIlBvc3RncmVTUUwgLyBTUUxpdGVcIiwgbGV2ZWw6IDg0IH0sXG4gICAgICB7IG5hbWU6IFwiUmVuZGVyICYgVmVyY2VsXCIsIGxldmVsOiA4NSB9LFxuICAgICAgeyBuYW1lOiBcIkdpdCAmIEdpdEh1YlwiLCBsZXZlbDogOTIgfSxcbiAgICAgIHsgbmFtZTogXCJQYW5kYXMgLyBTdGF0c21vZGVsc1wiLCBsZXZlbDogNzQgfSxcbiAgICAgIHsgbmFtZTogXCJFJlRDIEZ1bmRhbWVudGFsc1wiLCBsZXZlbDogODAgfSxcbiAgICBdLFxuICB9LFxuXTtcblxuZXhwb3J0IGNvbnN0IGZlYXR1cmVkQ2FzZVN0dWRpZXMgPSBbXG4gIHtcbiAgICBpZDogXCJvY2VhbnN0cmVhbVwiLFxuICAgIHJhbms6IFwiMDFcIixcbiAgICB0aXRsZTogXCJPY2VhblN0cmVhbVwiLFxuICAgIHN1YnRpdGxlOiBcIk9jZWFuIERhdGEgVmlzdWFsaXphdGlvbiAmIFNjaWVudGlmaWMgQ29tcHV0aW5nXCIsXG4gICAgY2F0ZWdvcnk6IFwiU2NpZW50aWZpYyBDb21wdXRpbmcgwrcgM0QgVmlzdWFsaXphdGlvblwiLFxuICAgIGNvbG9yOiBcIiMwNmI2ZDRcIixcbiAgICBncmFkaWVudDogXCJsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLCAjMDZiNmQ0IDAlLCAjMDI4NGM3IDEwMCUpXCIsXG4gICAgZ2l0aHViOiBsaW5rcy5vY2VhbnN0cmVhbVJlcG8sXG4gICAgZGVtbzogbGlua3Mub2NlYW5zdHJlYW1EZW1vLFxuICAgIHRlY2g6IFtcIlJlYWN0XCIsIFwiQ2VzaXVtSlNcIiwgXCJUaHJlZS5qc1wiLCBcIkZhc3RBUElcIiwgXCJQeXRob25cIiwgXCJaYXJyXCIsIFwiV2ViU29ja2V0c1wiLCBcIkNvcGVybmljdXMgQVBJXCJdLFxuICAgIHByb2JsZW06XG4gICAgICBcIkxhcmdlLXNjYWxlIG9jZWFub2dyYXBoaWMgZGF0YXNldHMgKENvcGVybmljdXMgTWFyaW5lIHBoeXNpY3MvQkdDIGdyaWRzIGFuZCBBcmdvL0JHQy1BcmdvIGZsb2F0IHByb2ZpbGVzKSBhcmUgbXVsdGktZGltZW5zaW9uYWwsIHNsb3cgdG8gcXVlcnkgZGlyZWN0bHkgZnJvbSBvcmlnaW4gQVBJcywgYW5kIGRpZmZpY3VsdCB0byBleHBsb3JlIGludGVyYWN0aXZlbHkgYXQgZ2xvYmFsIHNjYWxlIGluIGEgYnJvd3Nlci5cIixcbiAgICBzb2x1dGlvbjpcbiAgICAgIFwiRW5naW5lZXJlZCBhIHRpZXJlZCBkYXRhLXN0cmVhbWluZyBhbmQgdmlzdWFsaXphdGlvbiBwbGF0Zm9ybSB3aXRoIHRyYW5zcGFyZW50IGRhdGFzZXQgcm91dGluZyBiZXR3ZWVuIGZvcmVjYXN0IGFuZCBtdWx0aXllYXIgYXJjaGl2ZXMsIG11bHRpLXRpZXIgY2FjaGluZyAoTDEgUkFNIC0+IEwyIFphcnIgb24gZGlzayAtPiBMMyBvcmlnaW4gZmV0Y2gpLCBhbmQgcHJvZ3Jlc3NpdmUgV2ViU29ja2V0IGRlbGl2ZXJ5IGludG8gYW4gaW50ZXJhY3RpdmUgM0Qgb2NlYW4gZ2xvYmUuXCIsXG4gICAgYXJjaGl0ZWN0dXJlOlxuICAgICAgXCJSZWFjdCArIENlc2l1bUpTIC8gVGhyZWUuanMgLyBMZWFmbGV0IHZpc3VhbGl6YXRpb24gZnJvbnRlbmQgY29tbXVuaWNhdGluZyBvdmVyIFJFU1QgYW5kIFdlYlNvY2tldCBlbmRwb2ludHMgKC9vY2Vhbi9wb2ludCwgL29jZWFuL3NuYXBzaG90LCAvb2NlYW4vdGltZWxpbmUsIC9hcmdvL25lYXJlc3QpIHdpdGggYSBGYXN0QVBJIGJhY2tlbmQgYmFja2VkIGJ5IEwxIGluLW1lbW9yeSBUVEwgY2FjaGUgYW5kIEwyIFphcnIgc3RvcmVzIChwaHlfZGF0YS56YXJyLCBiZ2NfZGF0YS56YXJyLCBhcmdvX2RhdGEuemFycikuXCIsXG4gICAgY29udHJpYnV0aW9uOlxuICAgICAgXCJDb250cmlidXRlZCB0byB0aGUgb2NlYW4tZGF0YSBleHBsb3JhdGlvbiBpbnRlcmZhY2UsIEFQSSBpbnRlZ3JhdGlvbiB3b3JrZmxvd3MgZm9yIHNwYXRpYWwgcG9pbnQgcXVlcmllcywgZGVwdGggcHJvZmlsZXMsIGFuZCB0aW1lbGluZSB2aXN1YWxpemF0aW9ucywgYW5kIGRlcGxveW1lbnQgc2V0dXAuXCIsXG4gICAgY2hhbGxlbmdlczpcbiAgICAgIFwiQmFsYW5jaW5nIHJlc3BvbnNpdmUgc3ViLXNlY29uZCBVWCB3aXRoIGhlYXZ5IHVwc3RyZWFtIENvcGVybmljdXMvQXJnbyBmZXRjaGVzIGJ5IGhhbmRsaW5nIGNhY2hlLW1pc3Mgc3RhdGVzIChGRVRDSElORykgYXN5bmNocm9ub3VzbHkgd2l0aG91dCBibG9ja2luZyBpbnRlcmFjdGl2ZSByZXF1ZXN0cywgd2hpbGUgY29vcmRpbmF0aW5nIDNEIGdsb2JlIHJlbmRlcmluZyBsYXllcnMuXCIsXG4gIH0sXG4gIHtcbiAgICBpZDogXCJza2lsbC1iaGFyYXRcIixcbiAgICByYW5rOiBcIjAyXCIsXG4gICAgdGl0bGU6IFwiU2tpbGwgQmhhcmF0IOKAlCBBSS1MTUlTXCIsXG4gICAgc3VidGl0bGU6IFwiQUktRW5hYmxlZCBMYWJvdXIgTWFya2V0IEludGVsbGlnZW5jZSBTeXN0ZW0gKFNJSCAyMDI2IMK3IFBTIDI2MjQ2KVwiLFxuICAgIGNhdGVnb3J5OiBcIkFJIC8gRGF0YSBBbmFseXRpY3MgwrcgTVNERVwiLFxuICAgIGNvbG9yOiBcIiNmOTczMTZcIixcbiAgICBncmFkaWVudDogXCJsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLCAjZjk3MzE2IDAlLCAjMTBiOTgxIDEwMCUpXCIsXG4gICAgZ2l0aHViOiBsaW5rcy5za2lsbEJoYXJhdFJlcG8sXG4gICAgZGVtbzogbGlua3Muc2tpbGxCaGFyYXREZW1vLFxuICAgIHRlY2g6IFtcIlB5dGhvblwiLCBcIkZhc3RBUElcIiwgXCJTUUxpdGVcIiwgXCJTUUxBbGNoZW15XCIsIFwiU3RhdHNtb2RlbHNcIiwgXCJQYW5kYXNcIiwgXCJOdW1QeVwiLCBcIlNjaVB5XCIsIFwiUmVhY3RcIiwgXCJUeXBlU2NyaXB0XCIsIFwiVml0ZVwiXSxcbiAgICBwcm9ibGVtOlxuICAgICAgXCJTa2lsbC10cmFpbmluZyBjYXBhY2l0eSBhY3Jvc3MgZGlzdHJpY3RzIG9mdGVuIG1pc2FsaWducyB3aXRoIHNoaWZ0aW5nIHJlZ2lvbmFsIGxhYm91ciBkZW1hbmQsIGxlYWRpbmcgdG8gc2ltdWx0YW5lb3VzIHNraWxsIHNob3J0YWdlcyBpbiBoaWdoLWdyb3d0aCBvY2N1cGF0aW9ucyBhbmQgb3ZlcnN1cHBseSBpbiBzYXR1cmF0ZWQgdHJhZGVzLlwiLFxuICAgIHNvbHV0aW9uOlxuICAgICAgXCJCdWlsdCBhIHR3by1waGFzZSBMYWJvdXIgTWFya2V0IEludGVsbGlnZW5jZSAmIGRlY2lzaW9uLXN1cHBvcnQgc3lzdGVtIGZvciBTbWFydCBJbmRpYSBIYWNrYXRob24gMjAyNiAoUFMgMjYyNDYsIE1TREUpIHRoYXQgY29tcHV0ZXMgd2VpZ2h0ZWQgZGVtYW5kIGluZGljZXMsIGdlbmVyYXRlcyAxMi1tb250aCBIb2x0LVdpbnRlcnMgRVRTIGZvcmVjYXN0cywgc2NvcmVzIGRpc3RyaWN0L29jY3VwYXRpb24gZ2FwcywgYW5kIHJlY29tbWVuZHMgZGV0ZXJtaW5pc3RpYyB0cmFpbmluZy1zZWF0IGFkanVzdG1lbnRzLlwiLFxuICAgIGFyY2hpdGVjdHVyZTpcbiAgICAgIFwiUGhhc2UgMSAoQ29tcGxldGVkKTogUHl0aG9uL0Zhc3RBUEkgYmFja2VuZCwgU1FMaXRlICsgU1FMQWxjaGVteSBzY2hlbWEsIGlkZW1wb3RlbnQgc3ludGhldGljIHNlZWQgZ2VuZXJhdG9yICg0IHBpbG90IHN0YXRlcywgMjQgZGlzdHJpY3RzLCAxMCBzZWN0b3JzLCA2MCBvY2N1cGF0aW9ucyksIGZvcmVjYXN0aW5nICYgYWxlcnQgcGlwZWxpbmVzLCBDU1YgZXhwb3J0cywgYW5kIHB5dGVzdCBzdWl0ZS4gUGhhc2UgMiAoRnJvbnRlbmQpOiBSZWFjdCArIFR5cGVTY3JpcHQgKyBWaXRlIGRhc2hib2FyZCBydW5uaW5nIGluIHN0YW5kYWxvbmUgbW9jay9kZW1vIG1vZGUgb24gVmVyY2VsIChWSVRFX1VTRV9NT0NLKSB3aXRoIGkxOG4gYW5kIFJlY2hhcnRzIHZpc3VhbGl6YXRpb25zOyBleHRlcm5hbCBQTEZTL05DUy9lLVNocmFtIHNvdXJjZSBjb25uZWN0b3JzIGFyZSBhZGFwdGVyIHN0dWJzIGJhY2tlZCBieSBzeW50aGV0aWMgZGF0YS5cIixcbiAgICBjb250cmlidXRpb246XG4gICAgICBcIkNvLWRldmVsb3BlZCB0aGUgZnVsbC1zdGFjayBhcmNoaXRlY3R1cmUsIGRhdGEtcGlwZWxpbmUgZG9jdW1lbnRhdGlvbiwgYW5kIFBoYXNlIDIgUmVhY3QvVHlwZVNjcmlwdCBkYXNoYm9hcmQgaW50ZWdyYXRpb24gZm9yIFNJSCAyMDI2LlwiLFxuICAgIGNoYWxsZW5nZXM6XG4gICAgICBcIk1haW50YWluaW5nIHN0cmljdCB0cmFuc3BhcmVuY3kgYmV0d2VlbiB2ZXJpZmllZCBzeW50aGV0aWMgc2ltdWxhdGlvbiBkYXRhIGFuZCByZWFsLXdvcmxkIGdvdmVybm1lbnQgZGF0YSBmZWVkcyB3aGlsZSBkZWxpdmVyaW5nIGFjdGlvbmFibGUgZm9yZWNhc3RpbmcgYm91bmRzICg4MCUgcHJlZGljdGlvbiBpbnRlcnZhbHMpIGFuZCByZXNwb25zaXZlIGRpc3RyaWN0IGRyaWxsZG93bnMuXCIsXG4gIH0sXG4gIHtcbiAgICBpZDogXCJub3RlcGlsb3QtYWlcIixcbiAgICByYW5rOiBcIjAzXCIsXG4gICAgdGl0bGU6IFwiTm90ZVBpbG90IEFJXCIsXG4gICAgc3VidGl0bGU6IFwiQUkgTGVjdHVyZSBTdW1tYXJpemF0aW9uICYgS25vd2xlZGdlIFBsYXRmb3JtXCIsXG4gICAgY2F0ZWdvcnk6IFwiQXBwbGllZCBBSSDCtyBFZFRlY2hcIixcbiAgICBjb2xvcjogXCIjMzhiZGY4XCIsXG4gICAgZ3JhZGllbnQ6IFwibGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzM4YmRmOCAwJSwgIzhiNWNmNiAxMDAlKVwiLFxuICAgIGdpdGh1YjogbGlua3Mubm90ZXBpbG90UmVwbyxcbiAgICBkZW1vOiBsaW5rcy5ub3RlcGlsb3REZW1vLFxuICAgIHRlY2g6IFtcIlJlYWN0XCIsIFwiVHlwZVNjcmlwdFwiLCBcIlZpdGVcIiwgXCJUYWlsd2luZCBDU1NcIiwgXCJOb2RlLmpzXCIsIFwiRXhwcmVzcy5qc1wiLCBcIlN1cGFiYXNlXCIsIFwiT3BlblJvdXRlciBBSVwiXSxcbiAgICBwcm9ibGVtOlxuICAgICAgXCJTdHVkZW50cyBzcGVuZCBob3VycyBtYW51YWxseSB0cmFuc2NyaWJpbmcgbGVjdHVyZXMsIG9yZ2FuaXppbmcgZnJhZ21lbnRlZCBQREZzL3ZpZGVvcywgYW5kIGNvbnZlcnRpbmcgcmF3IG1hdGVyaWFsIGludG8gc3RydWN0dXJlZCByZXZpc2lvbiBub3RlcywgZmxhc2hjYXJkcywgYW5kIGV4YW0gcHJhY3RpY2UuXCIsXG4gICAgc29sdXRpb246XG4gICAgICBcIkRlc2lnbmVkIGEgc3R1ZGVudC1mb2N1c2VkIEFJIGtub3dsZWRnZSBwbGF0Zm9ybSBzdHJ1Y3R1cmVkIGFyb3VuZCBhIFRyYW5zY3JpcHQgQWNxdWlzaXRpb24gRW5naW5lIChUQUUpIGFuZCBhIEtub3dsZWRnZSBFbmdpbmUgdGhhdCB0cmFuc2Zvcm0gbGVjdHVyZSByZWNvcmRpbmdzLCBQREZzLCBhbmQgY2hhcHRlcnMgaW50byBzdHJ1Y3R1cmVkIHNtYXJ0IG5vdGVzLCBmbGFzaGNhcmRzLCBtaW5kIG1hcHMsIHF1aXp6ZXMsIGFuZCBleGFtIHJldmlzaW9uIHNoZWV0cy5cIixcbiAgICBhcmNoaXRlY3R1cmU6XG4gICAgICBcIlJlYWN0ICsgVHlwZVNjcmlwdCArIFZpdGUgKyBUYWlsd2luZC9TaGFkY24gVUkgZnJvbnRlbmQgY29ubmVjdGVkIHRvIGFuIEV4cHJlc3MuanMgbW9kdWxhciBiYWNrZW5kIChhY3F1aXNpdGlvbiwgbWVkaWEsIHByb2Nlc3NvcnMsIHJlcG9zaXRvcmllcywgcHJvbXB0cykgd2l0aCBTdXBhYmFzZSBhdXRoZW50aWNhdGlvbi9zdG9yYWdlL21pZ3JhdGlvbnMgYW5kIEFJIHNlcnZpY2UgaW50ZWdyYXRpb25zIChPcGVuUm91dGVyLCBXaGlzcGVyLCBIdWdnaW5nIEZhY2UpLlwiLFxuICAgIGNvbnRyaWJ1dGlvbjpcbiAgICAgIFwiRGVzaWduZWQgdGhlIFRyYW5zY3JpcHQgQWNxdWlzaXRpb24gRW5naW5lIChUQUUpIGFuZCBLbm93bGVkZ2UgRW5naW5lIGFyY2hpdGVjdHVyZSwgYnVpbHQgdGhlIFJlYWN0ICsgVHlwZVNjcmlwdCArIFZpdGUgZnJvbnRlbmQsIGFuZCBpbnRlZ3JhdGVkIFN1cGFiYXNlIGF1dGhlbnRpY2F0aW9uIChhY3RpdmUgZGV2ZWxvcG1lbnQpLlwiLFxuICAgIGNoYWxsZW5nZXM6XG4gICAgICBcIk9yY2hlc3RyYXRpbmcgbXVsdGktZm9ybWF0IGVkdWNhdGlvbmFsIGlucHV0cyBjbGVhbmx5IHRocm91Z2ggYSBtb2R1bGFyIGFjcXVpc2l0aW9uLXRvLWtub3dsZWRnZSBwaXBlbGluZSB3aGlsZSBrZWVwaW5nIGF1dGgsIHN0b3JhZ2UsIGFuZCBMTE0gcHJvbXB0IG91dHB1dHMgY29uc2lzdGVudCBhbmQgZmFzdCBmb3Igc3R1ZGVudHMuXCIsXG4gIH0sXG5dO1xuXG5leHBvcnQgY29uc3QgYXJjaGl0ZWN0dXJlU3lzdGVtcyA9IFtcbiAge1xuICAgIGlkOiBcIm9jZWFuc3RyZWFtXCIsXG4gICAgbmFtZTogXCJPY2VhblN0cmVhbVwiLFxuICAgIGJhZGdlOiBcIlNjaWVudGlmaWMgRGF0YSBQaXBlbGluZVwiLFxuICAgIGNvbG9yOiBcIiMwNmI2ZDRcIixcbiAgICByZXBvOiBsaW5rcy5vY2VhbnN0cmVhbVJlcG8sXG4gICAgc3VtbWFyeTpcbiAgICAgIFwiVGhyZWUtdGllciBjYWNoaW5nICYgZGF0YXNldC1yb3V0aW5nIGFyY2hpdGVjdHVyZSBzZXJ2aW5nIGdsb2JhbCBvY2VhbiBwaHlzaWNzIGFuZCBiaW9nZW9jaGVtaWNhbCB2YXJpYWJsZXMgb3ZlciBSRVNUICYgV2ViU29ja2V0cy5cIixcbiAgICBsYXllcnM6IFtcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDEgwrcgQ2xpZW50IFZpc3VhbGl6YXRpb25cIixcbiAgICAgICAgdGl0bGU6IFwiM0QgT2NlYW4gR2xvYmUgJiBTcGF0aWFsIEV4cGxvcmVyXCIsXG4gICAgICAgIHN0YXR1czogXCJpbXBsZW1lbnRlZFwiLFxuICAgICAgICB0ZWNoOiBcIlJlYWN0IMK3IENlc2l1bUpTIMK3IFRocmVlLmpzIMK3IExlYWZsZXQgwrcgQ2hhcnQuanNcIixcbiAgICAgICAgZGV0YWlsczogXCJJbnRlcmFjdGl2ZSBnbG9iZS9tYXAgdmlld3BvcnQsIGNsaWNrLXRvLXF1ZXJ5IG9jZWFuIGNvb3JkaW5hdGVzLCBkZXB0aCBwcm9maWxlcywgYW5kIHRpbWUtc2VyaWVzIGNoYXJ0cy5cIixcbiAgICAgIH0sXG4gICAgICB7XG4gICAgICAgIHN0YWdlOiBcIjAyIMK3IEFQSSAmIFN0cmVhbWluZyBHYXRld2F5XCIsXG4gICAgICAgIHRpdGxlOiBcIkZhc3RBUEkgUkVTVCAmIFByb2dyZXNzaXZlIFdlYlNvY2tldFwiLFxuICAgICAgICBzdGF0dXM6IFwiaW1wbGVtZW50ZWRcIixcbiAgICAgICAgdGVjaDogXCJGYXN0QVBJIMK3IFV2aWNvcm4gwrcgV2ViU29ja2V0cyAoL29jZWFuL3BvaW50LCAvc25hcHNob3QsIC90aW1lbGluZSwgL2FyZ28vKilcIixcbiAgICAgICAgZGV0YWlsczogXCJIYW5kbGVzIHNwYXRpYWwgYm91bmRpbmcgYm94ZXMsIEFyZ28gbmVhcmVzdC1mbG9hdCBsb29rdXBzLCBhbmQgbm9uLWJsb2NraW5nIEZFVENISU5HIC0+IHN0cmVhbWVkIHVwZGF0ZXMuXCIsXG4gICAgICB9LFxuICAgICAge1xuICAgICAgICBzdGFnZTogXCIwMyDCtyBDYWNoZSAmIFN0b3JhZ2UgSGllcmFyY2h5XCIsXG4gICAgICAgIHRpdGxlOiBcIkwxIFJBTSBDYWNoZSDihpIgTDIgWmFyciBEaXNrIFN0b3Jlc1wiLFxuICAgICAgICBzdGF0dXM6IFwiaW1wbGVtZW50ZWRcIixcbiAgICAgICAgdGVjaDogXCJJbi1NZW1vcnkgVFRMICg1IG1pbiwgPDFtcykgwrcgWmFyciAocGh5X2RhdGEsIGJnY19kYXRhLCBhcmdvX2RhdGEpXCIsXG4gICAgICAgIGRldGFpbHM6IFwiU2VydmVzIGNhY2hlZCBwaHlzaWNzLCBCR0MsIGFuZCBBcmdvIHByb2ZpbGVzIGF0IDXigJMyNW1zIGZyb20gbG9jYWwgWmFyciBzdG9yZXMgYmVmb3JlIGhpdHRpbmcgb3JpZ2luIEFQSXMuXCIsXG4gICAgICB9LFxuICAgICAge1xuICAgICAgICBzdGFnZTogXCIwNCDCtyBPcmlnaW4gUm91dGluZ1wiLFxuICAgICAgICB0aXRsZTogXCJDb3Blcm5pY3VzIE1hcmluZSAmIEFyZ28gRGF0YXNldCBSb3V0ZXJcIixcbiAgICAgICAgc3RhdHVzOiBcImltcGxlbWVudGVkXCIsXG4gICAgICAgIHRlY2g6IFwiY29wZXJuaWN1c21hcmluZSDCtyBhcmdvcHkgwrcgZXJkZGFweSDCtyB4YXJyYXlcIixcbiAgICAgICAgZGV0YWlsczogXCJUcmFuc3BhcmVudGx5IHJvdXRlcyByZWNlbnQgZGF0ZXMgdG8gQW5hbHlzaXMvRm9yZWNhc3QgcHJvZHVjdHMgYW5kIG9sZGVyIGRhdGVzICg+fjEzIG1vbnRocykgdG8gTXVsdGl5ZWFyIGFyY2hpdmVzLlwiLFxuICAgICAgfSxcbiAgICBdLFxuICB9LFxuICB7XG4gICAgaWQ6IFwic2tpbGwtYmhhcmF0XCIsXG4gICAgbmFtZTogXCJTa2lsbCBCaGFyYXQg4oCUIEFJLUxNSVNcIixcbiAgICBiYWRnZTogXCJTSUggMjAyNiDCtyBQUyAyNjI0NlwiLFxuICAgIGNvbG9yOiBcIiNmOTczMTZcIixcbiAgICByZXBvOiBsaW5rcy5za2lsbEJoYXJhdFJlcG8sXG4gICAgc3VtbWFyeTpcbiAgICAgIFwiRGVjb3VwbGVkIHR3by1waGFzZSBsYWJvdXIgbWFya2V0IGludGVsbGlnZW5jZSBhcmNoaXRlY3R1cmUgc2VwYXJhdGluZyB0aGUgRmFzdEFQSSBmb3JlY2FzdGluZyBiYWNrZW5kIGZyb20gdGhlIFJlYWN0L1RTIGRhc2hib2FyZC5cIixcbiAgICBsYXllcnM6IFtcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDEgwrcgUGhhc2UgMiBEYXNoYm9hcmQgVUlcIixcbiAgICAgICAgdGl0bGU6IFwiU2tpbGwgSW5kaWEgQW5hbHl0aWNzIEZyb250ZW5kXCIsXG4gICAgICAgIHN0YXR1czogXCJkZW1vXCIsXG4gICAgICAgIHRlY2g6IFwiUmVhY3QgwrcgVHlwZVNjcmlwdCDCtyBWaXRlIMK3IFJlY2hhcnRzIMK3IGkxOG5leHRcIixcbiAgICAgICAgZGV0YWlsczogXCJJbnRlcmFjdGl2ZSBPdmVydmlldywgR2FwcywgQWxlcnRzLCBSZWNvbW1lbmRhdGlvbnMsIGFuZCBTdGF0ZS9EaXN0cmljdCBkcmlsbGRvd25zLiBSdW5zIGluIHN0YW5kYWxvbmUgbW9jayBtb2RlIChWSVRFX1VTRV9NT0NLKSBvbiBWZXJjZWwuXCIsXG4gICAgICB9LFxuICAgICAge1xuICAgICAgICBzdGFnZTogXCIwMiDCtyBQaGFzZSAxIEFQSSAmIEF1dGhcIixcbiAgICAgICAgdGl0bGU6IFwiRmFzdEFQSSBNb2R1bGFyIFJvdXRlciAmIFBJTiBHYXRlXCIsXG4gICAgICAgIHN0YXR1czogXCJpbXBsZW1lbnRlZFwiLFxuICAgICAgICB0ZWNoOiBcIkZhc3RBUEkgwrcgSldUIEJlYXJlciBBdXRoIMK3IFN0cmVhbWluZyBDU1YgRXhwb3J0c1wiLFxuICAgICAgICBkZXRhaWxzOiBcIkNvbXBsZXRlZCBSRVNUIGVuZHBvaW50cyAoL2FwaS9zdW1tYXJ5LCAvYXBpL2dhcHMsIC9hcGkvZm9yZWNhc3QsIC9hcGkvYWxlcnRzLCAvYXBpL3JlY29tbWVuZGF0aW9ucykgdGVzdGVkIHZpYSBweXRlc3QuXCIsXG4gICAgICB9LFxuICAgICAge1xuICAgICAgICBzdGFnZTogXCIwMyDCtyBGb3JlY2FzdGluZyAmIEdhcCBFbmdpbmVzXCIsXG4gICAgICAgIHRpdGxlOiBcIkRlbWFuZCBJbmRleCwgSG9sdC1XaW50ZXJzICYgU2VhdCBFbmdpbmVcIixcbiAgICAgICAgc3RhdHVzOiBcImltcGxlbWVudGVkXCIsXG4gICAgICAgIHRlY2g6IFwiU3RhdHNtb2RlbHMgRVRTIMK3IFBhbmRhcyDCtyBOdW1QeSDCtyBTY2lQeSDCtyBTUUxpdGUvU1FMQWxjaGVteVwiLFxuICAgICAgICBkZXRhaWxzOiBcIjEyLW1vbnRoIGZvcmVjYXN0cyB3aXRoIDgwJSBpbnRlcnZhbHMsIDDigJMxMDAgc2V2ZXJpdHkgc2NvcmluZywgZWFybHktd2FybmluZyBhbGVydHMsIGFuZCBkZXRlcm1pbmlzdGljIHNlYXQgcmVhbGxvY2F0aW9uIHJ1bGVzLlwiLFxuICAgICAgfSxcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDQgwrcgRXh0ZXJuYWwgRGF0YSBDb25uZWN0b3JzXCIsXG4gICAgICAgIHRpdGxlOiBcIlBMRlMsIE5DUywgZS1TaHJhbSAmIFBNS1ZZIEFkYXB0ZXJzXCIsXG4gICAgICAgIHN0YXR1czogXCJwbGFubmVkXCIsXG4gICAgICAgIHRlY2g6IFwiTW9kdWxhciBDb25uZWN0b3IgSW50ZXJmYWNlcyDCtyBTeW50aGV0aWMgU2ltdWxhdGlvbiBTZWVkXCIsXG4gICAgICAgIGRldGFpbHM6IFwiQ3VycmVudGx5IGJhY2tlZCBieSBhbiBpZGVtcG90ZW50IHN5bnRoZXRpYyBzZWVkIGdlbmVyYXRvciAoNCBzdGF0ZXMsIDI0IGRpc3RyaWN0cywgNjAgb2NjdXBhdGlvbnMpOyBsaXZlIG9mZmljaWFsIGdvdmVybm1lbnQgZmVlZHMgYXJlIHBsYW5uZWQuXCIsXG4gICAgICB9LFxuICAgIF0sXG4gIH0sXG4gIHtcbiAgICBpZDogXCJub3RlcGlsb3QtYWlcIixcbiAgICBuYW1lOiBcIk5vdGVQaWxvdCBBSVwiLFxuICAgIGJhZGdlOiBcIlRBRSArIEtub3dsZWRnZSBFbmdpbmVcIixcbiAgICBjb2xvcjogXCIjMzhiZGY4XCIsXG4gICAgcmVwbzogbGlua3Mubm90ZXBpbG90UmVwbyxcbiAgICBzdW1tYXJ5OlxuICAgICAgXCJNb2R1bGFyIGxlY3R1cmUtYWNxdWlzaXRpb24gYW5kIHN0cnVjdHVyZWQga25vd2xlZGdlLWdlbmVyYXRpb24gYXJjaGl0ZWN0dXJlIChhY3RpdmVseSB1bmRlciBkZXZlbG9wbWVudCkuXCIsXG4gICAgbGF5ZXJzOiBbXG4gICAgICB7XG4gICAgICAgIHN0YWdlOiBcIjAxIMK3IEZyb250ZW5kIFdvcmtzcGFjZVwiLFxuICAgICAgICB0aXRsZTogXCJSZWFjdCArIFR5cGVTY3JpcHQgU3R1ZHkgU3R1ZGlvXCIsXG4gICAgICAgIHN0YXR1czogXCJpbXBsZW1lbnRlZFwiLFxuICAgICAgICB0ZWNoOiBcIlJlYWN0IMK3IFR5cGVTY3JpcHQgwrcgVml0ZSDCtyBUYWlsd2luZCBDU1MgwrcgU2hhZGNuIFVJXCIsXG4gICAgICAgIGRldGFpbHM6IFwiU3R1ZGVudCBpbnRlcmZhY2Ugd2l0aCBTdXBhYmFzZSBhdXRoZW50aWNhdGlvbiwgbGVjdHVyZSB1cGxvYWQvaW5wdXQgZmxvd3MsIHNtYXJ0IG5vdGVzLCBmbGFzaGNhcmRzLCBtaW5kIG1hcHMsIGFuZCBxdWl6emVzLlwiLFxuICAgICAgfSxcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDIgwrcgVHJhbnNjcmlwdCBBY3F1aXNpdGlvbiBFbmdpbmUgKFRBRSlcIixcbiAgICAgICAgdGl0bGU6IFwiTWVkaWEgJiBTb3VyY2UgSW5nZXN0aW9uIFBpcGVsaW5lXCIsXG4gICAgICAgIHN0YXR1czogXCJkZW1vXCIsXG4gICAgICAgIHRlY2g6IFwiRXhwcmVzcy5qcyDCtyBiYWNrZW5kL3NyYy9hY3F1aXNpdGlvbiAmIG1lZGlhIMK3IFdoaXNwZXJcIixcbiAgICAgICAgZGV0YWlsczogXCJFeHRyYWN0cyBhbmQgbm9ybWFsaXplcyB0cmFuc2NyaXB0cyBmcm9tIGxlY3R1cmUgYXVkaW8sIHZpZGVvLCBhbmQgZG9jdW1lbnQgc291cmNlcyBmb3IgZG93bnN0cmVhbSBwcm9jZXNzaW5nLlwiLFxuICAgICAgfSxcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDMgwrcgS25vd2xlZGdlIEVuZ2luZVwiLFxuICAgICAgICB0aXRsZTogXCJTdHJ1Y3R1cmVkIExlYXJuaW5nIEdlbmVyYXRvclwiLFxuICAgICAgICBzdGF0dXM6IFwiZGVtb1wiLFxuICAgICAgICB0ZWNoOiBcImJhY2tlbmQvc3JjL3Byb2Nlc3NvcnMgwrcgT3BlblJvdXRlciDCtyBIdWdnaW5nIEZhY2VcIixcbiAgICAgICAgZGV0YWlsczogXCJUcmFuc2Zvcm1zIHJhdyB0cmFuc2NyaXB0cyB2aWEgY3VyYXRlZCBwcm9tcHQgdGVtcGxhdGVzIGludG8gc3RydWN0dXJlZCBub3RlcywgZmxhc2hjYXJkcywgcXVpenplcywgYW5kIGV4YW0gcmV2aXNpb24gc2hlZXRzLlwiLFxuICAgICAgfSxcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDQgwrcgUGVyc2lzdGVuY2UgTGF5ZXJcIixcbiAgICAgICAgdGl0bGU6IFwiU3VwYWJhc2UgUG9zdGdyZXMgJiBNaWdyYXRpb25zXCIsXG4gICAgICAgIHN0YXR1czogXCJpbXBsZW1lbnRlZFwiLFxuICAgICAgICB0ZWNoOiBcIlN1cGFiYXNlIEF1dGggwrcgUG9zdGdyZVNRTCDCtyBTdG9yYWdlIMK3IFNRTCBNaWdyYXRpb25zXCIsXG4gICAgICAgIGRldGFpbHM6IFwiTWFuYWdlcyBhdXRoZW50aWNhdGVkIHVzZXIgc2Vzc2lvbnMsIHVwbG9hZGVkIHN0dWR5IGFzc2V0cywgYW5kIHBlcnNpc3RlZCBnZW5lcmF0ZWQgc3R1ZHkgbW9kdWxlcy5cIixcbiAgICAgIH0sXG4gICAgXSxcbiAgfSxcbiAge1xuICAgIGlkOiBcImJ1Y2t5LWFpXCIsXG4gICAgbmFtZTogXCJCVUNLWSBBSVwiLFxuICAgIGJhZGdlOiBcIlJlYWwtVGltZSBWb2ljZSBBZ2VudFwiLFxuICAgIGNvbG9yOiBcIiMwMGQ0ZmZcIixcbiAgICByZXBvOiBsaW5rcy5idWNreVJlcG8sXG4gICAgc3VtbWFyeTpcbiAgICAgIFwiTG93LWxhdGVuY3kgV2ViUlRDIHZvaWNlLXRvLXZvaWNlIGFzc2lzdGFudCBhcmNoaXRlY3R1cmUgYnJpZGdpbmcgYSBOZXh0LmpzIFVJIHdpdGggYSBQeXRob24gTGl2ZUtpdCArIEdlbWluaSBSZWFsdGltZSBhZ2VudC5cIixcbiAgICBsYXllcnM6IFtcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDEgwrcgVm9pY2UgQ2xpZW50IFVJXCIsXG4gICAgICAgIHRpdGxlOiBcIk5leHQuanMgKyBMaXZlS2l0IFJlYWN0IEludGVyZmFjZVwiLFxuICAgICAgICBzdGF0dXM6IFwiaW1wbGVtZW50ZWRcIixcbiAgICAgICAgdGVjaDogXCJOZXh0LmpzIDE1IMK3IFJlYWN0IDE5IMK3IFR5cGVTY3JpcHQgwrcgQGxpdmVraXQvY29tcG9uZW50cy1yZWFjdFwiLFxuICAgICAgICBkZXRhaWxzOiBcIkRlcGxveWVkIG9uIFZlcmNlbDsgcHJvdmlkZXMgb25lLWNsaWNrICdUYWxrIHRvIEJVQ0tZJyBzZXNzaW9uIGNvbnRyb2xzIGFuZCByZWFsLXRpbWUgYXVkaW8gdmlzdWFsaXphdGlvbi5cIixcbiAgICAgIH0sXG4gICAgICB7XG4gICAgICAgIHN0YWdlOiBcIjAyIMK3IFJlYWx0aW1lIFRyYW5zcG9ydFwiLFxuICAgICAgICB0aXRsZTogXCJMaXZlS2l0IENsb3VkIFdlYlJUQyAvIFdlYlNvY2tldFwiLFxuICAgICAgICBzdGF0dXM6IFwiaW1wbGVtZW50ZWRcIixcbiAgICAgICAgdGVjaDogXCJMaXZlS2l0IEFnZW50cyDCtyBMaXZlS2l0IFNlcnZlciBTREtcIixcbiAgICAgICAgZGV0YWlsczogXCJTdHJlYW1zIGJpZGlyZWN0aW9uYWwgbG93LWxhdGVuY3kgYXVkaW8gd2l0aCBpbnRlcnJ1cHRpYmxlIGJhcmdlLWluIHJlc3BvbnNlIGhhbmRsaW5nLlwiLFxuICAgICAgfSxcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDMgwrcgQ29nbml0aXZlIFZvaWNlIEFnZW50XCIsXG4gICAgICAgIHRpdGxlOiBcIlB5dGhvbiBBZ2VudCArIEdlbWluaSBSZWFsdGltZVwiLFxuICAgICAgICBzdGF0dXM6IFwiaW1wbGVtZW50ZWRcIixcbiAgICAgICAgdGVjaDogXCJQeXRob24gKEJ1Y2t5X0JhY2tlbmQvYWdlbnQyLnB5KSDCtyBHb29nbGUgR2VtaW5pIFJlYWx0aW1lIMK3IFJlbmRlclwiLFxuICAgICAgICBkZXRhaWxzOiBcIk9yY2hlc3RyYXRlcyBzcGVlY2gtdG8tc3BlZWNoIHJlYXNvbmluZywgc3lzdGVtIHByb21wdHMsIGFuZCBsb3ctbGF0ZW5jeSByZXNwb25zZSBnZW5lcmF0aW9uLlwiLFxuICAgICAgfSxcbiAgICAgIHtcbiAgICAgICAgc3RhZ2U6IFwiMDQgwrcgTWVtb3J5ICYgVG9vbCBFeGVjdXRpb25cIixcbiAgICAgICAgdGl0bGU6IFwiTWVtMCBNZW1vcnkgJiBBY3Rpb24gVG9vbHNcIixcbiAgICAgICAgc3RhdHVzOiBcImltcGxlbWVudGVkXCIsXG4gICAgICAgIHRlY2g6IFwiTWVtMCAoQ29ubWVtb3J5LnB5KSDCtyBHb29nbGUgU2VhcmNoIMK3IFdlYXRoZXIgwrcgV2luZG93cyBDb250cm9sIChsb2NhbClcIixcbiAgICAgICAgZGV0YWlsczogXCJQZXJzaXN0cyBjb252ZXJzYXRpb25hbCBjb250ZXh0IGFjcm9zcyBzZXNzaW9ucyBhbmQgaW52b2tlcyB3ZWIvd2VhdGhlciB0b29scyAoZGVza3RvcCBjb250cm9sIGF2YWlsYWJsZSBpbiBsb2NhbCBtb2RlKS5cIixcbiAgICAgIH0sXG4gICAgXSxcbiAgfSxcbl07XG5cbmV4cG9ydCBjb25zdCBqb3VybmV5TWlsZXN0b25lcyA9IFtcbiAge1xuICAgIHBlcmlvZDogXCIyMDI0IOKAlCBQcmVzZW50IChFeHBlY3RlZCAyMDI4KVwiLFxuICAgIGJhZGdlOiBcIkVkdWNhdGlvblwiLFxuICAgIHRpdGxlOiBcIkIuVGVjaCBpbiBFbGVjdHJvbmljcyAmIFRlbGVjb21tdW5pY2F0aW9uIEVuZ2luZWVyaW5nXCIsXG4gICAgb3JnYW5pemF0aW9uOiBcIlllc2h3YW50cmFvIENoYXZhbiBDb2xsZWdlIG9mIEVuZ2luZWVyaW5nIChZQ0NFKSwgTmFncHVyXCIsXG4gICAgY29sb3I6IFwiIzAwZDRmZlwiLFxuICAgIGRlc2NyaXB0aW9uOlxuICAgICAgXCJDdXJyZW50bHkgaW4gNXRoIHNlbWVzdGVyIG1haW50YWluaW5nIGEgOS4wLzEwIENHUEEuIEJ1aWxkaW5nIHN0cm9uZyBlbmdpbmVlcmluZyBhbmQgcHJvYmxlbS1zb2x2aW5nIGZ1bmRhbWVudGFscyB3aGlsZSBicmlkZ2luZyBFJlRDIGhhcmR3YXJlIGludHVpdGlvbiB3aXRoIGZ1bGwtc3RhY2sgc29mdHdhcmUgYW5kIGFwcGxpZWQgQUkuXCIsXG4gICAgdGFnczogW1wiOS4wIC8gMTAgQ0dQQVwiLCBcIjV0aCBTZW1lc3RlclwiLCBcIkUmVEMgRW5naW5lZXJpbmdcIl0sXG4gIH0sXG4gIHtcbiAgICBwZXJpb2Q6IFwiRnVsbC1TdGFjayBGb3VuZGF0aW9uc1wiLFxuICAgIGJhZGdlOiBcIkNvcmUgU3lzdGVtc1wiLFxuICAgIHRpdGxlOiBcIkNhbXB1c0Zsb3cgJiBDaXJjdWl0Rm9yZ2Ug4oCUIEFjYWRlbWljICYgSGFyZHdhcmUgQ29sbGFib3JhdGlvblwiLFxuICAgIG9yZ2FuaXphdGlvbjogXCJFbmQtdG8tRW5kIFdlYiBQbGF0Zm9ybXNcIixcbiAgICBjb2xvcjogXCIjYTg1NWY3XCIsXG4gICAgZGVzY3JpcHRpb246XG4gICAgICBcIkJ1aWx0IHJvbGUtYmFzZWQgYWNhZGVtaWMgYW5kIGVsZWN0cm9uaWNzIHByb2plY3QgcG9ydGFscyAoQWRtaW4sIFRlYWNoZXIsIFN0dWRlbnQgd29ya2Zsb3dzLCB0ZWFjaGVyLWludml0YXRpb24gZmxvd3MsIGRlbGl2ZXJhYmxlcyB0cmFja2luZykgdXNpbmcgUmVhY3QsIFR5cGVTY3JpcHQsIE5vZGUuanMsIEV4cHJlc3MsIFBvc3RncmVTUUwsIGFuZCBTdXBhYmFzZS5cIixcbiAgICB0YWdzOiBbXCJSZWFjdFwiLCBcIkV4cHJlc3MuanNcIiwgXCJTdXBhYmFzZVwiLCBcIlZlcmNlbCAmIFJlbmRlclwiXSxcbiAgfSxcbiAge1xuICAgIHBlcmlvZDogXCJBcHBsaWVkIEFJICYgQWdlbnRzXCIsXG4gICAgYmFkZ2U6IFwiQUkgU3lzdGVtc1wiLFxuICAgIHRpdGxlOiBcIkJVQ0tZIEFJICYgTm90ZVBpbG90IEFJIOKAlCBWb2ljZSBBZ2VudHMgJiBMZWFybmluZyBQaXBlbGluZXNcIixcbiAgICBvcmdhbml6YXRpb246IFwiR2VuZXJhdGl2ZSBBSSBFbmdpbmVlcmluZ1wiLFxuICAgIGNvbG9yOiBcIiMzOGJkZjhcIixcbiAgICBkZXNjcmlwdGlvbjpcbiAgICAgIFwiQnVpbHQgQlVDS1kgQUkgKFB5dGhvbiArIExpdmVLaXQgKyBHZW1pbmkgUmVhbHRpbWUgKyBNZW0wIHZvaWNlIGFzc2lzdGFudCBkZXBsb3llZCBvbiBSZW5kZXIvVmVyY2VsKSBhbmQgZGVzaWduZWQgTm90ZVBpbG90IEFJJ3MgVHJhbnNjcmlwdCBBY3F1aXNpdGlvbiBFbmdpbmUgKFRBRSkgYW5kIEtub3dsZWRnZSBFbmdpbmUgYXJjaGl0ZWN0dXJlLlwiLFxuICAgIHRhZ3M6IFtcIlB5dGhvblwiLCBcIkxpdmVLaXRcIiwgXCJHZW1pbmkgUmVhbHRpbWVcIiwgXCJPcGVuUm91dGVyIEFJXCJdLFxuICB9LFxuICB7XG4gICAgcGVyaW9kOiBcIlNtYXJ0IEluZGlhIEhhY2thdGhvbiAoMsOXIEF0dGVtcHRzKVwiLFxuICAgIGJhZGdlOiBcIkhhY2thdGhvbiBNaWxlc3RvbmVcIixcbiAgICB0aXRsZTogXCJUd28tVGltZSBTSUggUGFydGljaXBhbnQgJiAyw5cgSW50ZXJuYWwgSGFja2F0aG9uIFF1YWxpZmllclwiLFxuICAgIG9yZ2FuaXphdGlvbjogXCJTbWFydCBJbmRpYSBIYWNrYXRob24gKFNJSClcIixcbiAgICBjb2xvcjogXCIjZjk3MzE2XCIsXG4gICAgZGVzY3JpcHRpb246XG4gICAgICBcIkNsZWFyZWQgdGhlIGNvbGxlZ2UtbGV2ZWwgaW50ZXJuYWwgaGFja2F0aG9uIGluIGJvdGggU0lIIGF0dGVtcHRzLiBCdWlsdCBNVVNFIEFJIChTSUgxNjQ4IOKAlCBBSSBNdXNldW0gQ29uY2llcmdlICYgVGlja2V0aW5nKSBhbmQgU2tpbGwgQmhhcmF0IEFJLUxNSVMgKFNJSCAyMDI2IFBTIDI2MjQ2IMK3IE1TREUgZm9yZWNhc3RpbmcgJiBzZWF0LWFsbG9jYXRpb24gc3lzdGVtKS5cIixcbiAgICB0YWdzOiBbXCJTSUggUXVhbGlmaWVyICgyw5cpXCIsIFwiU0lIMjYyNDYgwrcgTVNERVwiLCBcIkZhc3RBUEkgJiBTdGF0c21vZGVsc1wiXSxcbiAgfSxcbiAge1xuICAgIHBlcmlvZDogXCJTY2llbnRpZmljIENvbXB1dGluZyAmIERTQVwiLFxuICAgIGJhZGdlOiBcIkNvbnRpbnVvdXMgR3Jvd3RoXCIsXG4gICAgdGl0bGU6IFwiT2NlYW5TdHJlYW0gJiBEYWlseSBBbGdvcml0aG1pYyBQcm9ibGVtIFNvbHZpbmdcIixcbiAgICBvcmdhbml6YXRpb246IFwiU2NpZW50aWZpYyBWaXN1YWxpemF0aW9uICYgTGVldENvZGUgLyBHaXRIdWJcIixcbiAgICBjb2xvcjogXCIjMTBiOTgxXCIsXG4gICAgZGVzY3JpcHRpb246XG4gICAgICBcIkNvbnRyaWJ1dGVkIHRvIE9jZWFuU3RyZWFtIChDb3Blcm5pY3VzIE1hcmluZSArIEFyZ28gZmxvYXRzICsgdGllcmVkIFJBTS9aYXJyIGNhY2hpbmcgKyAzRCBDZXNpdW0gZ2xvYmUpIHdoaWxlIGNvbnRpbnVvdXNseSBzaGFycGVuaW5nIERTQSBpbiBQeXRob24vQysrIG9uIExlZXRDb2RlIGFuZCBzaGlwcGluZyBvbiBHaXRIdWIuXCIsXG4gICAgdGFnczogW1wiT2NlYW5TdHJlYW1cIiwgXCJaYXJyICYgV2ViU29ja2V0c1wiLCBcIkRTQSAoUHl0aG9uIC8gQysrKVwiXSxcbiAgfSxcbl07XG5cbmV4cG9ydCBjb25zdCBwcm9qZWN0cyA9IFtcbiAge1xuICAgIGlkOiBcIm9jZWFuc3RyZWFtXCIsXG4gICAgdGl0bGU6IFwiT2NlYW5TdHJlYW1cIixcbiAgICBzdWJ0aXRsZTogXCJPY2VhbiBEYXRhIFZpc3VhbGl6YXRpb24gJiBTY2llbnRpZmljIENvbXB1dGluZ1wiLFxuICAgIGRlc2NyaXB0aW9uOlxuICAgICAgXCJBIGhpZ2gtcGVyZm9ybWFuY2Ugb2NlYW4tZGF0YSB2aXN1YWxpemF0aW9uIGFuZCBleHBsb3JhdGlvbiBwbGF0Zm9ybSBlbmdpbmVlcmVkIGZvciBsYXJnZS1zY2FsZSBvY2Vhbm9ncmFwaGljIGRhdGFzZXRzLCBpbnRlZ3JhdGluZyBDb3Blcm5pY3VzIE1hcmluZSByb3V0aW5nLCBBcmdvL0JHQy1BcmdvIGZsb2F0cywgdGllcmVkIFJBTS9aYXJyIGNhY2hpbmcsIGFuZCBwcm9ncmVzc2l2ZSBXZWJTb2NrZXQgc3RyZWFtaW5nLlwiLFxuICAgIHRlY2g6IFtcIlJlYWN0XCIsIFwiQ2VzaXVtSlNcIiwgXCJUaHJlZS5qc1wiLCBcIkZhc3RBUElcIiwgXCJaYXJyXCIsIFwiV2ViU29ja2V0c1wiXSxcbiAgICBjb2xvcjogXCIjMDZiNmQ0XCIsXG4gICAgc2Vjb25kYXJ5Q29sb3I6IFwiIzAyODRjN1wiLFxuICAgIGdyYWRpZW50OiBcImxpbmVhci1ncmFkaWVudCgxMzVkZWcsICMwNmI2ZDQgMCUsICMwMjg0YzcgNTUlLCAjMGYxNzJhIDEwMCUpXCIsXG4gICAgZ2l0aHViOiBsaW5rcy5vY2VhbnN0cmVhbVJlcG8sXG4gICAgZGVtbzogbGlua3Mub2NlYW5zdHJlYW1EZW1vLFxuICAgIGZlYXR1cmVkOiB0cnVlLFxuICAgIGNhdGVnb3J5OiBcIk9jZWFuIERhdGEgLyBTY2llbnRpZmljXCIsXG4gICAgZmlsdGVyR3JvdXA6IFwiZGF0YS1haVwiLFxuICAgIHZpc3VhbFR5cGU6IFwib2NlYW5cIixcbiAgICBpY29uOiBcIvCfjIpcIixcbiAgICBzdGF0dXM6IFwibGl2ZVwiLFxuICAgIGhpZ2hsaWdodHM6IFtcbiAgICAgIFwiVHJhbnNwYXJlbnQgQ29wZXJuaWN1cyBNYXJpbmUgZGF0YXNldCByb3V0aW5nIGFjcm9zcyBmb3JlY2FzdCBhbmQgbXVsdGl5ZWFyIGhpc3RvcmljYWwgYXJjaGl2ZXNcIixcbiAgICAgIFwiQ29yZSBBcmdvIGFuZCBCR0MtQXJnbyBmbG9hdCBwcm9maWxlIGludGVncmF0aW9uICh0ZW1wZXJhdHVyZSwgc2FsaW5pdHksIGN1cnJlbnRzLCBzZWEgbGV2ZWwsIG94eWdlbiwgY2hsb3JvcGh5bGwpXCIsXG4gICAgICBcIlRocmVlLXRpZXIgY2FjaGluZyBhcmNoaXRlY3R1cmU6IEwxIFJBTSAoPDFtcykgLT4gTDIgWmFyciBvbiBkaXNrICg1LTI1bXMpIC0+IEwzIG9yaWdpbiBmZXRjaFwiLFxuICAgICAgXCJQcm9ncmVzc2l2ZSBXZWJTb2NrZXQgc3RyZWFtaW5nIHdpdGggc3BhdGlhbCBwb2ludCBxdWVyaWVzLCBib3VuZGluZy1ib3ggc25hcHNob3RzLCBhbmQgdGltZWxpbmVzXCIsXG4gICAgXSxcbiAgfSxcbiAge1xuICAgIGlkOiBcInNraWxsLWJoYXJhdFwiLFxuICAgIHRpdGxlOiBcIlNraWxsIEJoYXJhdCDigJQgQUktTE1JU1wiLFxuICAgIHN1YnRpdGxlOiBcIkFJLUVuYWJsZWQgTGFib3VyIE1hcmtldCBJbnRlbGxpZ2VuY2UgU3lzdGVtXCIsXG4gICAgZGVzY3JpcHRpb246XG4gICAgICBcIlNtYXJ0IEluZGlhIEhhY2thdGhvbiAyMDI2IChTSUgyNjI0NiDCtyBNU0RFKSBkZWNpc2lvbi1zdXBwb3J0IHBsYXRmb3JtIGNvbm5lY3RpbmcgbGFib3VyLW1hcmtldCBkZW1hbmQgc2lnbmFscyB3aXRoIHNraWxsLXRyYWluaW5nIHN1cHBseSB0byBmb3JlY2FzdCAxMi1tb250aCBnYXBzLCBkZXRlY3Qgc2hvcnRhZ2VzL292ZXJzdXBwbHksIGFuZCBndWlkZSB0cmFpbmluZy1zZWF0IGFsbG9jYXRpb24uXCIsXG4gICAgdGVjaDogW1wiUHl0aG9uXCIsIFwiRmFzdEFQSVwiLCBcIlNRTGl0ZVwiLCBcIlNRTEFsY2hlbXlcIiwgXCJTdGF0c21vZGVsc1wiLCBcIlBhbmRhc1wiLCBcIlJlYWN0XCIsIFwiVHlwZVNjcmlwdFwiLCBcIlZpdGVcIl0sXG4gICAgY29sb3I6IFwiI2Y5NzMxNlwiLFxuICAgIHNlY29uZGFyeUNvbG9yOiBcIiMxMGI5ODFcIixcbiAgICBncmFkaWVudDogXCJsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLCAjZjk3MzE2IDAlLCAjMGVhNWU5IDU1JSwgIzEwYjk4MSAxMDAlKVwiLFxuICAgIGdpdGh1YjogbGlua3Muc2tpbGxCaGFyYXRSZXBvLFxuICAgIGRlbW86IGxpbmtzLnNraWxsQmhhcmF0RGVtbyxcbiAgICBmZWF0dXJlZDogdHJ1ZSxcbiAgICBjYXRlZ29yeTogXCJBSSAvIERhdGEgQW5hbHl0aWNzIMK3IFNJSDI2MjQ2XCIsXG4gICAgZmlsdGVyR3JvdXA6IFwiZGF0YS1haVwiLFxuICAgIHZpc3VhbFR5cGU6IFwid29ya2ZvcmNlXCIsXG4gICAgaWNvbjogXCLwn5OKXCIsXG4gICAgc3RhdHVzOiBcImxpdmVcIixcbiAgICBtZXRhQmFkZ2U6IFwiU0lIIDIwMjYgwrcgTVNERVwiLFxuICAgIGhpZ2hsaWdodHM6IFtcbiAgICAgIFwiRGVtYW5kIGluZGV4IHBpcGVsaW5lLCBIb2x0LVdpbnRlcnMgMTItbW9udGggZm9yZWNhc3RpbmcgKFN0YXRzbW9kZWxzL1NjaVB5KSwgYW5kIGRpc3RyaWN0L29jY3VwYXRpb24gZ2FwIHNjb3JpbmdcIixcbiAgICAgIFwiRWFybHktd2FybmluZyBzaG9ydGFnZS9vdmVyc3VwcGx5IGFsZXJ0cyBhbmQgZGV0ZXJtaW5pc3RpYyB0cmFpbmluZy1zZWF0IGFsbG9jYXRpb24gcmVjb21tZW5kYXRpb25zXCIsXG4gICAgICBcIlJFU1QgQVBJIHdpdGggRmFzdEFQSSwgU1FMaXRlICsgU1FMQWxjaGVteSwgQ1NWIGV4cG9ydHMsIGFuZCBQSU4tZ2F0ZWQgZGVtbyBhdXRoZW50aWNhdGlvblwiLFxuICAgIF0sXG4gICAgaW1wbGVtZW50YXRpb25TdGF0dXM6IHtcbiAgICAgIGNvbXBsZXRlZDpcbiAgICAgICAgXCJQaGFzZSAxIGJhY2tlbmQgJiBhbmFseXRpY3MgZW5naW5lIChGYXN0QVBJLCBTUUxpdGUvU1FMQWxjaGVteSwgc3ludGhldGljIGRhdGEgcGlwZWxpbmUgYWNyb3NzIDQgcGlsb3Qgc3RhdGVzICYgMjQgZGlzdHJpY3RzLCBIb2x0LVdpbnRlcnMgZm9yZWNhc3RpbmcsIGFsZXJ0cywgc2VhdCByZWNvbW1lbmRhdGlvbnMsIHB5dGVzdCBzdWl0ZSkgYW5kIFBoYXNlIDIgUmVhY3QvVml0ZS9UeXBlU2NyaXB0IGRhc2hib2FyZCBVSS5cIixcbiAgICAgIHBhcnRpYWw6XG4gICAgICAgIFwiRGVwbG95ZWQgVmVyY2VsIGZyb250ZW5kIHJ1bnMgaW4gc3RhbmRhbG9uZSBtb2NrL2RlbW8gbW9kZSAoVklURV9VU0VfTU9DSykgd2hlbiBub3QgcGFpcmVkIHdpdGggYSBsaXZlIEZhc3RBUEkgYmFja2VuZCBpbnN0YW5jZS5cIixcbiAgICAgIHBsYW5uZWQ6XG4gICAgICAgIFwiRXh0ZXJuYWwgZ292ZXJubWVudCBzb3VyY2UgY29ubmVjdG9ycyAoUExGUywgTkNTLCBlLVNocmFtLCBQTUtWWSkgYXJlIG1vZHVsYXIgYWRhcHRlciBpbnRlcmZhY2VzIGJhY2tlZCBieSBzeW50aGV0aWMgc2ltdWxhdGlvbiBkYXRhIHJhdGhlciB0aGFuIGxpdmUgb2ZmaWNpYWwgZmVlZHMuXCIsXG4gICAgfSxcbiAgfSxcbiAge1xuICAgIGlkOiBcIm5vdGVwaWxvdC1haVwiLFxuICAgIHRpdGxlOiBcIk5vdGVQaWxvdCBBSVwiLFxuICAgIHN1YnRpdGxlOiBcIkFJIExlY3R1cmUgU3VtbWFyaXphdGlvbiAmIFN0dWR5IFBsYXRmb3JtXCIsXG4gICAgZGVzY3JpcHRpb246XG4gICAgICBcIkFJLXBvd2VyZWQgc3R1ZGVudCBsZWN0dXJlIHN1bW1hcml6YXRpb24gYW5kIGtub3dsZWRnZSBtYW5hZ2VtZW50IHBsYXRmb3JtIChJbiBQcm9ncmVzcykgd2l0aCBhIFRyYW5zY3JpcHQgQWNxdWlzaXRpb24gRW5naW5lIChUQUUpIGFuZCBLbm93bGVkZ2UgRW5naW5lIHRyYW5zZm9ybWluZyBsZWN0dXJlcywgUERGcywgYW5kIHZpZGVvcyBpbnRvIG5vdGVzLCBmbGFzaGNhcmRzLCBtaW5kIG1hcHMsIGFuZCBxdWl6emVzLlwiLFxuICAgIHRlY2g6IFtcIlJlYWN0XCIsIFwiVHlwZVNjcmlwdFwiLCBcIlZpdGVcIiwgXCJUYWlsd2luZCBDU1NcIiwgXCJOb2RlLmpzXCIsIFwiRXhwcmVzc1wiLCBcIlN1cGFiYXNlXCIsIFwiT3BlblJvdXRlciBBSVwiXSxcbiAgICBjb2xvcjogXCIjMzhiZGY4XCIsXG4gICAgc2Vjb25kYXJ5Q29sb3I6IFwiIzhiNWNmNlwiLFxuICAgIGdyYWRpZW50OiBcImxpbmVhci1ncmFkaWVudCgxMzVkZWcsICMzOGJkZjggMCUsICM4YjVjZjYgMTAwJSlcIixcbiAgICBnaXRodWI6IGxpbmtzLm5vdGVwaWxvdFJlcG8sXG4gICAgZGVtbzogbGlua3Mubm90ZXBpbG90RGVtbyxcbiAgICBmZWF0dXJlZDogdHJ1ZSxcbiAgICBjYXRlZ29yeTogXCJBSSAvIEVkVGVjaFwiLFxuICAgIGZpbHRlckdyb3VwOiBcImRhdGEtYWlcIixcbiAgICB2aXN1YWxUeXBlOiBcIm5vdGVzXCIsXG4gICAgaWNvbjogXCLwn5OdXCIsXG4gICAgc3RhdHVzOiBcImxpdmVcIixcbiAgICBoaWdobGlnaHRzOiBbXG4gICAgICBcIkRlc2lnbmVkIFRyYW5zY3JpcHQgQWNxdWlzaXRpb24gRW5naW5lIChUQUUpIGFuZCBLbm93bGVkZ2UgRW5naW5lIHBpcGVsaW5lXCIsXG4gICAgICBcIkJ1aWx0IFJlYWN0LCBWaXRlLCBhbmQgVHlwZVNjcmlwdCBmcm9udGVuZCB3aXRoIFN1cGFiYXNlIGF1dGhlbnRpY2F0aW9uXCIsXG4gICAgICBcIkdlbmVyYXRlcyBzbWFydCBub3RlcywgZmxhc2hjYXJkIGRlY2tzLCBtaW5kIG1hcHMsIHF1aXp6ZXMsIGFuZCBleGFtIHJldmlzaW9uIHNoZWV0c1wiLFxuICAgIF0sXG4gIH0sXG4gIHtcbiAgICBpZDogXCJidWNreS1haVwiLFxuICAgIHRpdGxlOiBcIkJVQ0tZIEFJXCIsXG4gICAgc3VidGl0bGU6IFwiUmVhbC1UaW1lIFZvaWNlIEFJIEFzc2lzdGFudFwiLFxuICAgIGRlc2NyaXB0aW9uOlxuICAgICAgXCJQeXRob24tYmFzZWQgdm9pY2UgQUkgYXNzaXN0YW50IHBvd2VyZWQgYnkgTGl2ZUtpdCBBZ2VudHMgYW5kIEdvb2dsZSBHZW1pbmkgUmVhbHRpbWUsIGZlYXR1cmluZyBsb3ctbGF0ZW5jeSBzcGVlY2gtdG8tc3BlZWNoIGludGVyYWN0aW9uLCBpbnRlcnJ1cHRpYmxlIGJhcmdlLWluIHJlc3BvbnNlcywgTWVtMCBwZXJzaXN0ZW50IG1lbW9yeSwgYW5kIHRvb2wgY2FsbGluZy5cIixcbiAgICB0ZWNoOiBbXCJQeXRob25cIiwgXCJMaXZlS2l0XCIsIFwiR2VtaW5pIFJlYWx0aW1lXCIsIFwiTmV4dC5qc1wiLCBcIlR5cGVTY3JpcHRcIiwgXCJNZW0wXCIsIFwiUmVuZGVyXCJdLFxuICAgIGNvbG9yOiBcIiMwMGQ0ZmZcIixcbiAgICBzZWNvbmRhcnlDb2xvcjogXCIjM2I4MmY2XCIsXG4gICAgZ3JhZGllbnQ6IFwibGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzAwZDRmZiAwJSwgIzI1NjNlYiAxMDAlKVwiLFxuICAgIGdpdGh1YjogbGlua3MuYnVja3lSZXBvLFxuICAgIGRlbW86IGxpbmtzLmJ1Y2t5RGVtbyxcbiAgICBmZWF0dXJlZDogdHJ1ZSxcbiAgICBjYXRlZ29yeTogXCJBSSAvIFZvaWNlXCIsXG4gICAgZmlsdGVyR3JvdXA6IFwiZGF0YS1haVwiLFxuICAgIHZpc3VhbFR5cGU6IFwidm9pY2VcIixcbiAgICBpY29uOiBcIvCfpr5cIixcbiAgICBzdGF0dXM6IFwibGl2ZVwiLFxuICAgIGhpZ2hsaWdodHM6IFtcbiAgICAgIFwiUHl0aG9uIHZvaWNlLWFzc2lzdGFudCBwcm90b3R5cGUgdXNpbmcgTGl2ZUtpdCB3aXRoIGJhY2tlbmQgZGVwbG95ZWQgb24gUmVuZGVyXCIsXG4gICAgICBcIkxvdy1sYXRlbmN5IFdlYlJUQyBzcGVlY2gtdG8tc3BlZWNoIGNvbnZlcnNhdGlvbnMgdmlhIEdlbWluaSBSZWFsdGltZVwiLFxuICAgICAgXCJMb25nLXRlcm0gY29udmVyc2F0aW9uYWwgbWVtb3J5IHZpYSBNZW0wIGFuZCB3ZWIvd2VhdGhlciB0b29sIGV4ZWN1dGlvblwiLFxuICAgIF0sXG4gIH0sXG4gIHtcbiAgICBpZDogXCJjYW1wdXNmbG93XCIsXG4gICAgdGl0bGU6IFwiQ2FtcHVzRmxvd1wiLFxuICAgIHN1YnRpdGxlOiBcIkZ1bGwtU3RhY2sgQWNhZGVtaWMgTWFuYWdlbWVudCBQbGF0Zm9ybVwiLFxuICAgIGRlc2NyaXB0aW9uOlxuICAgICAgXCJSb2xlLWJhc2VkIGNvbGxlZ2UgcGxhdGZvcm0gY29ubmVjdGluZyBzdHVkZW50cywgdGVhY2hlcnMsIGFuZCBhZG1pbmlzdHJhdG9ycyB3aXRoIHNlcGFyYXRlIHdvcmtmbG93cywgdGVhY2hlci1pbnZpdGF0aW9uIGZ1bmN0aW9uYWxpdHksIEFJLWFzc2lzdGVkIGV2YWx1YXRpb24gdmlhIE9wZW5Sb3V0ZXIsIGFuZCBTdXBhYmFzZSArIFBvc3RncmVTUUwgZGVwbG95ZWQgb24gVmVyY2VsIGFuZCBSZW5kZXIuXCIsXG4gICAgdGVjaDogW1wiUmVhY3RcIiwgXCJUeXBlU2NyaXB0XCIsIFwiVGFpbHdpbmQgQ1NTXCIsIFwiTm9kZS5qc1wiLCBcIkV4cHJlc3NcIiwgXCJTdXBhYmFzZVwiLCBcIlBvc3RncmVTUUxcIl0sXG4gICAgY29sb3I6IFwiI2E4NTVmN1wiLFxuICAgIHNlY29uZGFyeUNvbG9yOiBcIiM3YzNhZWRcIixcbiAgICBncmFkaWVudDogXCJsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLCAjYTg1NWY3IDAlLCAjN2MzYWVkIDEwMCUpXCIsXG4gICAgZ2l0aHViOiBsaW5rcy5jYW1wdXNmbG93UmVwbyxcbiAgICBkZW1vOiBsaW5rcy5jYW1wdXNmbG93LFxuICAgIGZlYXR1cmVkOiB0cnVlLFxuICAgIGNhdGVnb3J5OiBcIkZ1bGwgU3RhY2tcIixcbiAgICBmaWx0ZXJHcm91cDogXCJmdWxsc3RhY2tcIixcbiAgICB2aXN1YWxUeXBlOiBcImNhbXB1c1wiLFxuICAgIGljb246IFwi8J+Ok1wiLFxuICAgIHN0YXR1czogXCJsaXZlXCIsXG4gICAgaGlnaGxpZ2h0czogW1xuICAgICAgXCJTZXBhcmF0ZSBBZG1pbiwgVGVhY2hlciwgYW5kIFN0dWRlbnQgcm9sZS1iYXNlZCB3b3JrZmxvd3NcIixcbiAgICAgIFwiSW1wbGVtZW50ZWQgdGVhY2hlci1pbnZpdGF0aW9uIG9uYm9hcmRpbmcgZnVuY3Rpb25hbGl0eVwiLFxuICAgICAgXCJEZXBsb3llZCBmdWxsLXN0YWNrIGFyY2hpdGVjdHVyZSBhY3Jvc3MgVmVyY2VsIGFuZCBSZW5kZXIgd2l0aCBTdXBhYmFzZVwiLFxuICAgIF0sXG4gIH0sXG4gIHtcbiAgICBpZDogXCJtdXNlLWFpXCIsXG4gICAgdGl0bGU6IFwiTVVTRSBBSVwiLFxuICAgIHN1YnRpdGxlOiBcIk11c2V1bSBEaXNjb3ZlcnkgJiBDdWx0dXJhbCBUcmF2ZWwgUGxhdGZvcm1cIixcbiAgICBkZXNjcmlwdGlvbjpcbiAgICAgIFwiQUktY29uY2llcmdlIHdlYiBwbGF0Zm9ybSBhbmQgbXVzZXVtIHRpY2tldGluZyBhc3Npc3RhbnQgKFNJSDE2NDgpIGhlbHBpbmcgdmlzaXRvcnMgZGlzY292ZXIgbXVzZXVtcywgcGxhbiBjdWx0dXJhbCBqb3VybmV5cywgY2hlY2sgdGlja2V0IGF2YWlsYWJpbGl0eSwgYW5kIGNvbXBsZXRlIGJvb2tpbmdzLlwiLFxuICAgIHRlY2g6IFtcIlJlYWN0XCIsIFwiVHlwZVNjcmlwdFwiLCBcIk5vZGUuanNcIiwgXCJFeHByZXNzXCIsIFwiR2VtaW5pIEFJXCIsIFwiU3VwYWJhc2VcIiwgXCJSYXpvcnBheVwiXSxcbiAgICBjb2xvcjogXCIjZjU5ZTBiXCIsXG4gICAgc2Vjb25kYXJ5Q29sb3I6IFwiI2VjNDg5OVwiLFxuICAgIGdyYWRpZW50OiBcImxpbmVhci1ncmFkaWVudCgxMzVkZWcsICNmNTllMGIgMCUsICNlYzQ4OTkgMTAwJSlcIixcbiAgICBnaXRodWI6IGxpbmtzLm11c2VSZXBvLFxuICAgIGRlbW86IG51bGwsXG4gICAgZmVhdHVyZWQ6IGZhbHNlLFxuICAgIGNhdGVnb3J5OiBcIkFJIC8gVGlja2V0aW5nXCIsXG4gICAgZmlsdGVyR3JvdXA6IFwiZGF0YS1haVwiLFxuICAgIHZpc3VhbFR5cGU6IFwibXVzZVwiLFxuICAgIGljb246IFwi8J+Pm++4j1wiLFxuICAgIHN0YXR1czogXCJsaXZlXCIsXG4gICAgaGlnaGxpZ2h0czogW1xuICAgICAgXCJDb252ZXJzYXRpb25hbCBBSSBtdXNldW0gZGlzY292ZXJ5LCBjb21wYXJpc29uLCBhbmQgY3VsdHVyYWwgaXRpbmVyYXJ5IHBsYW5uaW5nXCIsXG4gICAgICBcIkVuZC10by1lbmQgdGlja2V0IGF2YWlsYWJpbGl0eSwgUmF6b3JwYXkgcGF5bWVudCBmbG93LCBhbmQgZGlnaXRhbCBRUiB0aWNrZXQgZ2VuZXJhdGlvblwiLFxuICAgICAgXCJCdWlsdCB3aXRoIEdlbWluaSBBSSwgTUNQIHRyaXAgdG9vbHMsIEV4cHJlc3MsIGFuZCBTdXBhYmFzZVwiLFxuICAgIF0sXG4gIH0sXG4gIHtcbiAgICBpZDogXCJjaXJjdWl0Zm9yZ2VcIixcbiAgICB0aXRsZTogXCJDaXJjdWl0Rm9yZ2VcIixcbiAgICBzdWJ0aXRsZTogXCJFbGVjdHJvbmljcyBQcm9qZWN0IENvbGxhYm9yYXRpb24gJiBTdWJtaXNzaW9uIFBsYXRmb3JtXCIsXG4gICAgZGVzY3JpcHRpb246XG4gICAgICBcIkVsZWN0cm9uaWNzIHByb2plY3QgY29sbGFib3JhdGlvbiBhbmQgc3VibWlzc2lvbiBwbGF0Zm9ybSBmb3IgZW5naW5lZXJpbmcgc3R1ZGVudHPigJRzdHJlYW1saW5pbmcgcHJvamVjdCBpbnRha2UsIHN0dWRlbnQtYWRtaW4gcmV2aWV3IHdvcmtmbG93cywgcHJvZ3Jlc3MgdHJhY2tpbmcsIGFuZCBkZWxpdmVyYWJsZSBoYW5kb2ZmIHdpdGggUmVhY3QsIEV4cHJlc3MsIGFuZCBTdXBhYmFzZS5cIixcbiAgICB0ZWNoOiBbXCJSZWFjdFwiLCBcIlZpdGVcIiwgXCJUYWlsd2luZCBDU1NcIiwgXCJOb2RlLmpzXCIsIFwiRXhwcmVzc1wiLCBcIlN1cGFiYXNlXCIsIFwiSldUXCJdLFxuICAgIGNvbG9yOiBcIiMxMGI5ODFcIixcbiAgICBzZWNvbmRhcnlDb2xvcjogXCIjMDBkNGZmXCIsXG4gICAgZ3JhZGllbnQ6IFwibGluZWFyLWdyYWRpZW50KDEzNWRlZywgIzEwYjk4MSAwJSwgIzBlYTVlOSAxMDAlKVwiLFxuICAgIGdpdGh1YjogbGlua3MuY2lyY3VpdGZvcmdlUmVwbyxcbiAgICBkZW1vOiBsaW5rcy5jaXJjdWl0Zm9yZ2VEZW1vLFxuICAgIGZlYXR1cmVkOiBmYWxzZSxcbiAgICBjYXRlZ29yeTogXCJGdWxsIFN0YWNrIC8gSGFyZHdhcmVcIixcbiAgICBmaWx0ZXJHcm91cDogXCJmdWxsc3RhY2tcIixcbiAgICB2aXN1YWxUeXBlOiBcImNpcmN1aXRcIixcbiAgICBpY29uOiBcIuKaoVwiLFxuICAgIHN0YXR1czogXCJsaXZlXCIsXG4gICAgaGlnaGxpZ2h0czogW1xuICAgICAgXCJTdHVkZW50IHBvcnRhbCBmb3IgZWxlY3Ryb25pY3MgcHJvamVjdCBzdWJtaXNzaW9ucywgYXV0aGVudGljYXRpb24sIGFuZCBzdGF0dXMgdHJhY2tpbmdcIixcbiAgICAgIFwiQWRtaW4gcmV2aWV3IHdvcmtmbG93IGZvciBtYW5hZ2luZyBzdWJtaXNzaW9ucywgZGVsaXZlcmFibGVzLCBhbmQgcHJvZ3Jlc3MgdXBkYXRlc1wiLFxuICAgICAgXCJFeHByZXNzIFJFU1QgQVBJIHdpdGggTXVsdGVyIGZpbGUgaGFuZGxpbmcsIEpXVCBhdXRoLCBhbmQgU3VwYWJhc2UgYmFja2VuZCBzZXJ2aWNlc1wiLFxuICAgIF0sXG4gIH0sXG4gIHtcbiAgICBpZDogXCJjcmljcHVsc2V4XCIsXG4gICAgdGl0bGU6IFwiQ3JpY1B1bHNlWFwiLFxuICAgIHN1YnRpdGxlOiBcIlJlYWwtVGltZSBDcmlja2V0IEFuYWx5dGljcyBQbGF0Zm9ybVwiLFxuICAgIGRlc2NyaXB0aW9uOlxuICAgICAgXCJBIHJlYWwtdGltZSBjcmlja2V0IGFuYWx5dGljcyBwbGF0Zm9ybSBkZWxpdmVyaW5nIGxpdmUgc2NvcmVzLCBwbGF5ZXIgc3RhdGlzdGljcywgbWF0Y2ggaW5zaWdodHMsIGFuZCBkYXRhLXJpY2ggZGFzaGJvYXJkIHZpc3VhbGl6YXRpb25zIHBvd2VyZWQgYnkgcmVzcG9uc2l2ZSBBUElzIGFuZCBXZWJTb2NrZXRzLlwiLFxuICAgIHRlY2g6IFtcIlJlYWN0XCIsIFwiTm9kZS5qc1wiLCBcIkV4cHJlc3NcIiwgXCJDcmlja2V0IEFQSVwiLCBcIldlYlNvY2tldHNcIl0sXG4gICAgY29sb3I6IFwiIzAwZDRmZlwiLFxuICAgIHNlY29uZGFyeUNvbG9yOiBcIiMwZWE1ZTlcIixcbiAgICBncmFkaWVudDogXCJsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLCAjMDBkNGZmIDAlLCAjMGVhNWU5IDEwMCUpXCIsXG4gICAgZ2l0aHViOiBsaW5rcy5jcmljcHVsc2V4UmVwbyxcbiAgICBkZW1vOiBudWxsLFxuICAgIGZlYXR1cmVkOiBmYWxzZSxcbiAgICBjYXRlZ29yeTogXCJGdWxsIFN0YWNrXCIsXG4gICAgZmlsdGVyR3JvdXA6IFwiZnVsbHN0YWNrXCIsXG4gICAgdmlzdWFsVHlwZTogXCJwdWxzZVwiLFxuICAgIGljb246IFwi8J+Pj1wiLFxuICAgIHN0YXR1czogXCJsaXZlXCIsXG4gIH0sXG4gIHtcbiAgICBpZDogXCJzaGllbGRcIixcbiAgICB0aXRsZTogXCJTSElFTERcIixcbiAgICBzdWJ0aXRsZTogXCJBSSBEZXZlbG9wZXIgU2VjdXJpdHkgJiBDb2RlIEludGVsbGlnZW5jZVwiLFxuICAgIGRlc2NyaXB0aW9uOlxuICAgICAgXCJBbiB1cGNvbWluZyBBSS1wb3dlcmVkIGRldmVsb3BlciBzZWN1cml0eSBhbmQgY29kZSBpbnRlbGxpZ2VuY2UgY29uY2VwdCBkZXNpZ25lZCB0byBzY2FuIHJlcG9zaXRvcmllcyBmb3IgdnVsbmVyYWJpbGl0aWVzLCBzdWdnZXN0IGhhcmRlbmVkIHBhdHRlcm5zLCBhbmQgc3VyZmFjZSByZWFsLXRpbWUgY29kZWJhc2UgdGhyZWF0IGluc2lnaHRzLlwiLFxuICAgIHRlY2g6IFtcIlJlYWN0XCIsIFwiUHl0aG9uXCIsIFwiRmFzdEFQSVwiLCBcIk9wZW5BSVwiLCBcIkRvY2tlclwiXSxcbiAgICBjb2xvcjogXCIjZWY0NDQ0XCIsXG4gICAgc2Vjb25kYXJ5Q29sb3I6IFwiI2RjMjYyNlwiLFxuICAgIGdyYWRpZW50OiBcImxpbmVhci1ncmFkaWVudCgxMzVkZWcsICNlZjQ0NDQgMCUsICNkYzI2MjYgMTAwJSlcIixcbiAgICBnaXRodWI6IG51bGwsXG4gICAgZGVtbzogbnVsbCxcbiAgICBmZWF0dXJlZDogZmFsc2UsXG4gICAgY2F0ZWdvcnk6IFwiQUkgLyBTZWN1cml0eVwiLFxuICAgIGZpbHRlckdyb3VwOiBcImRhdGEtYWlcIixcbiAgICB2aXN1YWxUeXBlOiBcInNoaWVsZFwiLFxuICAgIGljb246IFwi8J+boe+4j1wiLFxuICAgIHN0YXR1czogXCJmdXR1cmVcIixcbiAgfSxcbl07XG5cbmV4cG9ydCBjb25zdCBuYXZMaW5rcyA9IFtcbiAgeyBsYWJlbDogXCJIb21lXCIsIGhyZWY6IFwiI2hlcm9cIiB9LFxuICB7IGxhYmVsOiBcIkFib3V0XCIsIGhyZWY6IFwiI2Fib3V0XCIgfSxcbiAgeyBsYWJlbDogXCJQcm9qZWN0c1wiLCBocmVmOiBcIiNwcm9qZWN0c1wiIH0sXG4gIHsgbGFiZWw6IFwiQWN0aXZpdHlcIiwgaHJlZjogXCIjYWN0aXZpdHlcIiB9LFxuICB7IGxhYmVsOiBcIkpvdXJuZXlcIiwgaHJlZjogXCIjam91cm5leVwiIH0sXG4gIHsgbGFiZWw6IFwiUsOpc3Vtw6lcIiwgaHJlZjogXCIjcmVzdW1lXCIgfSxcbiAgeyBsYWJlbDogXCJDb250YWN0XCIsIGhyZWY6IFwiI2NvbnRhY3RcIiB9LFxuXTtcblxuZXhwb3J0IGNvbnN0IHNvY2lhbExpbmtzID0gW1xuICB7IGxhYmVsOiBcIkdpdEh1YlwiLCBocmVmOiBsaW5rcy5naXRodWIsIGljb246IFwiZ2l0aHViXCIgfSxcbiAgeyBsYWJlbDogXCJMaW5rZWRJblwiLCBocmVmOiBsaW5rcy5saW5rZWRpbiwgaWNvbjogXCJsaW5rZWRpblwiIH0sXG4gIHsgbGFiZWw6IFwiTGVldENvZGVcIiwgaHJlZjogbGlua3MubGVldGNvZGUsIGljb246IFwibGVldGNvZGVcIiB9LFxuICB7IGxhYmVsOiBcIkVtYWlsXCIsIGhyZWY6IGxpbmtzLm1haWx0bywgaWNvbjogXCJtYWlsXCIgfSxcbl07XG5cbmV4cG9ydCBjb25zdCBtaW5kc2V0VmFsdWVzID0gW1xuICB7XG4gICAgaWNvbjogXCLwn5uh77iPXCIsXG4gICAgdGl0bGU6IFwiRGlzY2lwbGluZVwiLFxuICAgIHN1YnRpdGxlOiBcIkNhcHRhaW4gQW1lcmljYVwiLFxuICAgIGRlc2NyaXB0aW9uOiBcIk5vIHNob3J0Y3V0cy4gTm8gZXhjdXNlcy4gQ29kZSB3cml0dGVuIHdpdGggaW50ZW50aW9uLCB0ZXN0ZWQgd2l0aCByaWdvciwgZGVsaXZlcmVkIHdpdGggcHJpZGUuXCIsXG4gICAgY29sb3I6IFwiIzAwZDRmZlwiLFxuICAgIGFjY2VudDogXCJjYXBcIixcbiAgfSxcbiAge1xuICAgIGljb246IFwi4pqhXCIsXG4gICAgdGl0bGU6IFwiSW5ub3ZhdGlvblwiLFxuICAgIHN1YnRpdGxlOiBcIlRvbnkgU3RhcmtcIixcbiAgICBkZXNjcmlwdGlvbjogXCJQdXNoIGJvdW5kYXJpZXMuIFRoaW5rIHRocmVlIG1vdmVzIGFoZWFkLiBCdWlsZCBzeXN0ZW1zIHRoYXQgZGlkbid0IGV4aXN0IHllc3RlcmRheS5cIixcbiAgICBjb2xvcjogXCIjZWY0NDQ0XCIsXG4gICAgYWNjZW50OiBcInN0YXJrXCIsXG4gIH0sXG4gIHtcbiAgICBpY29uOiBcIvCflIRcIixcbiAgICB0aXRsZTogXCJDb25zaXN0ZW5jeVwiLFxuICAgIHN1YnRpdGxlOiBcIlRoZSBGb3VuZGF0aW9uXCIsXG4gICAgZGVzY3JpcHRpb246IFwiR3JlYXRuZXNzIGlzbid0IGEgbW9tZW50LiBJdCdzIHNob3dpbmcgdXAgZXZlcnkgZGF5LCBzaGlwcGluZyBldmVyeSB3ZWVrLCBpbXByb3ZpbmcgZXZlcnkgc3ByaW50LlwiLFxuICAgIGNvbG9yOiBcIiNhODU1ZjdcIixcbiAgICBhY2NlbnQ6IFwibmV1dHJhbFwiLFxuICB9LFxuICB7XG4gICAgaWNvbjogXCLwn4+X77iPXCIsXG4gICAgdGl0bGU6IFwiQnVpbGRlciBNaW5kc2V0XCIsXG4gICAgc3VidGl0bGU6IFwiUmVhbCBFeGVjdXRpb25cIixcbiAgICBkZXNjcmlwdGlvbjogXCJJIGRvbid0IGp1c3QgcGxhbi4gSSBwcm90b3R5cGUsIGl0ZXJhdGUsIGFuZCBzaGlwLiBJZGVhcyB3aXRob3V0IGV4ZWN1dGlvbiBhcmUganVzdCBkcmVhbXMuXCIsXG4gICAgY29sb3I6IFwiI2Y1OWUwYlwiLFxuICAgIGFjY2VudDogXCJuZXV0cmFsXCIsXG4gIH0sXG5dO1xuXG5leHBvcnQgY29uc3QgY29kZVNuaXBwZXQgPSBgLy8gQmh1dmFuJ3MgZGV2ZWxvcGVyIHBoaWxvc29waHkg8J+agFxuY29uc3QgZGV2ZWxvcGVyID0ge1xuICBuYW1lOiBcIkJodXZhbiBXYXJzaGVcIixcbiAgYmFja2dyb3VuZDogXCJCLlRlY2ggRSZUQyDCtyBZQ0NFICg5LjAgQ0dQQSlcIixcbiAgc3RhY2s6IFtcIlB5dGhvblwiLCBcIlJlYWN0XCIsIFwiVHlwZVNjcmlwdFwiLCBcIkZhc3RBUElcIl0sXG4gIGN1cnJlbnRseUJ1aWxkaW5nOiBcIkFJICYgZnVsbC1zdGFjayBzeXN0ZW1zXCIsXG4gIHBoaWxvc29waHk6IFwiQnVpbGQgaXQgcmlnaHQsIG5vdCBqdXN0IGZhc3RcIixcbiAgXG4gIGFzeW5jIHNvbHZlKHByb2JsZW0pIHtcbiAgICBjb25zdCBwbGFuID0gdGhpcy5hcmNoaXRlY3QocHJvYmxlbSk7XG4gICAgY29uc3QgY29kZSA9IGF3YWl0IHRoaXMuYnVpbGQocGxhbik7XG4gICAgY29uc3QgcmVzdWx0ID0gdGhpcy5zaGlwKGNvZGUudGVzdGVkKCkpO1xuICAgIHJldHVybiByZXN1bHQ7IC8vIGFsd2F5cyBwcm9kdWN0aW9uLXJlYWR5XG4gIH0sXG4gIFxuICB2YWx1ZXM6IHtcbiAgICBjb2RlOiBcImNsZWFuICYgcHVycG9zZWZ1bFwiLFxuICAgIHN5c3RlbXM6IFwic2NhbGFibGUgJiByZXNpbGllbnRcIixcbiAgICBtaW5kc2V0OiBcIlRvbnkncyBpbm5vdmF0aW9uICsgQ2FwJ3MgZGlzY2lwbGluZVwiLFxuICB9XG59O1xuXG5kZXZlbG9wZXIuc29sdmUoXCJ5b3VyIG5leHQgYmlnIGNoYWxsZW5nZVwiKTtcbmA7XG4iXX0=

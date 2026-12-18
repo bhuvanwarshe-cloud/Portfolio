@@ -221,7 +221,8 @@ function ProjectCard({ project, index, onOpen }) {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.4rem',
-                      padding: '0.52rem 0.9rem',
+                      minHeight: 44,
+                      padding: '0.55rem 0.9rem',
                       background: 'rgba(255,255,255,0.04)',
                       border: '1px solid rgba(255,255,255,0.1)',
                       borderRadius: '4px',
@@ -254,7 +255,8 @@ function ProjectCard({ project, index, onOpen }) {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.4rem',
-                      padding: '0.52rem 0.9rem',
+                      minHeight: 44,
+                      padding: '0.55rem 0.9rem',
                       background: project.gradient,
                       border: 'none',
                       borderRadius: '4px',
@@ -284,7 +286,8 @@ function ProjectCard({ project, index, onOpen }) {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.4rem',
-                      padding: '0.52rem 0.9rem',
+                      minHeight: 44,
+                      padding: '0.55rem 0.9rem',
                       background: `${project.color}14`,
                       border: `1px solid ${project.color}40`,
                       borderRadius: '4px',
@@ -378,8 +381,8 @@ function ProjectModal({ project, onClose }) {
               position: 'absolute',
               top: '0.9rem',
               right: '0.9rem',
-              width: 34,
-              height: 34,
+              width: 44,
+              height: 44,
               background: 'rgba(6, 10, 18, 0.92)',
               border: '1px solid rgba(255,255,255,0.14)',
               borderRadius: '4px',
@@ -396,7 +399,7 @@ function ProjectModal({ project, onClose }) {
           </motion.button>
         </div>
 
-        <div style={{ padding: '1.65rem' }}>
+        <div style={{ padding: 'clamp(1.15rem, 3.5vw, 1.65rem)' }}>
           <div
             style={{
               display: 'flex',
@@ -705,6 +708,7 @@ export default function Projects() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.5rem',
+                  minHeight: 44,
                   padding: '0.5rem 1rem',
                   borderRadius: '4px',
                   border: active ? '1px solid var(--arc-blue)' : '1px solid rgba(0, 212, 255, 0.14)',
@@ -735,14 +739,7 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
-            gap: '1.5rem',
-            alignItems: 'stretch',
-          }}
-        >
+        <div className="projects-grid">
           {filteredProjects.map((project, i) => (
             <ProjectCard
               key={project.id}

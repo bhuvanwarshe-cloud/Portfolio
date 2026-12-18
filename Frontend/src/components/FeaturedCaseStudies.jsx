@@ -42,7 +42,7 @@ export default function FeaturedCaseStudies() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
           gap: '0.85rem',
           marginBottom: '1.25rem',
         }}
@@ -123,7 +123,7 @@ export default function FeaturedCaseStudies() {
           transition={{ duration: 0.25 }}
           className="hud-panel"
           style={{
-            padding: '1.75rem',
+            padding: 'clamp(1.1rem, 3.5vw, 1.75rem)',
             background: 'rgba(6, 10, 18, 0.94)',
             border: `1px solid ${active.color}38`,
             borderRadius: '10px',
@@ -200,8 +200,8 @@ export default function FeaturedCaseStudies() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '1.1rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
+              gap: '1rem',
               marginBottom: '1.35rem',
             }}
           >

@@ -28,13 +28,15 @@ export default function Footer() {
         opacity: 0.4,
       }} />
 
-      <div style={{
-        background: 'rgba(3, 5, 8, 0.98)',
-        backdropFilter: 'blur(20px)',
-        padding: '3rem 0 2rem',
-        position: 'relative',
-        overflow: 'hidden',
-      }}>
+      <div
+        className="footer-safe-bottom"
+        style={{
+          background: 'rgba(3, 5, 8, 0.98)',
+          padding: '3rem 0 2rem',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
         {/* Background grid */}
         <div style={{
           position: 'absolute',
@@ -47,8 +49,8 @@ export default function Footer() {
         <div className="container" style={{ position: 'relative' }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '2.5rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
+            gap: '2.25rem',
             marginBottom: '2.5rem',
           }}>
             {/* Brand */}

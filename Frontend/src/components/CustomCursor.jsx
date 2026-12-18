@@ -114,12 +114,14 @@ export default function CustomCursor() {
       animated.innerScale = lerp(animated.innerScale, target.innerScale, 0.15);
 
       if (innerRef.current) {
+        innerRef.current.style.visibility = visibleRef.current ? 'visible' : 'hidden';
         innerRef.current.style.opacity = visibleRef.current ? '1' : '0';
         innerRef.current.style.transform = `translate3d(${mx - 2}px, ${my - 2}px, 0) scale(${animated.innerScale})`;
         innerRef.current.style.filter = `drop-shadow(0 0 ${target.glow}px rgba(0,212,255,${0.5 + target.glow / 24}))`;
       }
 
       if (outerRef.current) {
+        outerRef.current.style.visibility = visibleRef.current ? 'visible' : 'hidden';
         outerRef.current.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -50%) scale(${animated.outerScale})`;
         outerRef.current.style.opacity = animated.outerOpacity;
       }

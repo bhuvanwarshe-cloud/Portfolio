@@ -94,15 +94,15 @@ export default function About() {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '4rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+          gap: 'clamp(2rem, 5vw, 4rem)',
           alignItems: 'start',
         }}>
           {/* ── Left: Identity Card & Code Block ── */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.15 }}
           >
             {/* Clean Profile Image — Captain America Style (Structured, clear) */}
             <div style={{
@@ -125,7 +125,11 @@ export default function About() {
                 flexShrink: 0
               }}>
                 <img 
-                  src="/profile.jpg" 
+                  src="/profile-sm.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width={70}
+                  height={70}
                   alt="Bhuvan Warshe Profile" 
                   style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(20%) contrast(1.1)' }} 
                 />
@@ -194,7 +198,7 @@ export default function About() {
             {/* Traits panel */}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
               gap: '0.75rem',
               marginTop: '1.5rem',
             }}>
@@ -254,7 +258,7 @@ export default function About() {
             >
               <div style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))',
                 gap: '1rem',
               }}>
                 {[

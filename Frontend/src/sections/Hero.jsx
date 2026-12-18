@@ -50,7 +50,17 @@ const ICON_MAP = {
 /** Profile Image Visual — Stark HUD style */
 function ProfileVisual({ imageUrl = "/profile.jpg" }) {
   return (
-    <div className="arc-reactor" style={{ width: 340, height: 340, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div
+      className="arc-reactor"
+      style={{
+        width: 'clamp(220px, 68vw, 330px)',
+        height: 'clamp(220px, 68vw, 330px)',
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
       {/* Outer decorative rings */}
       <div className="arc-ring arc-ring-4" style={{ width: '100%', height: '100%', animationDuration: '15s', opacity: 0.6 }} />
       <div className="arc-ring arc-ring-3" style={{ width: '85%', height: '85%', animationDuration: '20s', animationDirection: 'reverse', opacity: 0.4 }} />
@@ -60,13 +70,14 @@ function ProfileVisual({ imageUrl = "/profile.jpg" }) {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1, y: [0, -8, 0] }}
         transition={{ 
-          opacity: { duration: 1.2, ease: "easeOut" },
-          scale: { duration: 1.2, ease: "easeOut" },
+          opacity: { duration: 1.0, ease: "easeOut" },
+          scale: { duration: 1.0, ease: "easeOut" },
           y: { duration: 6, repeat: Infinity, ease: "easeInOut" }
         }}
         style={{
           position: 'absolute',
-          width: 250, height: 250,
+          width: '74%',
+          height: '74%',
           borderRadius: '50%',
           overflow: 'hidden',
           border: '2px solid rgba(0, 212, 255, 0.4)',
@@ -76,7 +87,12 @@ function ProfileVisual({ imageUrl = "/profile.jpg" }) {
         }}
       >
         <motion.img 
-          src={imageUrl} 
+          src={imageUrl}
+          srcSet="/profile-sm.jpg 320w, /profile.jpg 640w"
+          sizes="(max-width: 640px) 200px, 250px"
+          width={250}
+          height={250}
+          decoding="async"
           alt="Bhuvan Warshe" 
           style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.1) saturate(0.85) brightness(0.95)' }}
           whileHover={{ scale: 1.08, filter: 'contrast(1.15) saturate(1.1) brightness(1.05)' }}
@@ -167,7 +183,7 @@ function HudChip({ label, value, style, delay = 0 }) {
         clipPath: 'polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%)',
         ...style,
       }}
-      className="float"
+      className="float hidden sm:flex"
     >
       <span style={{ color: 'rgba(0,212,255,0.5)', fontSize: '0.5rem' }}>◆</span>
       <span style={{ color: 'rgba(255,255,255,0.5)', marginRight: 2 }}>{label}:</span>
@@ -217,8 +233,8 @@ export default function Hero() {
       <div className="container" style={{ width: '100%' }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '4rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+          gap: 'clamp(2rem, 5vw, 4rem)',
           alignItems: 'center',
         }}>
           {/* ── LEFT: Text Content ── */}
@@ -256,10 +272,11 @@ export default function Hero() {
               style={{
                 fontFamily: 'var(--font-heading)',
                 fontWeight: 700,
-                fontSize: 'clamp(2.8rem, 7vw, 5.5rem)',
-                lineHeight: 1.0,
+                fontSize: 'clamp(2.35rem, 7vw, 5.5rem)',
+                lineHeight: 1.02,
                 letterSpacing: '0.02em',
                 marginBottom: '0.6rem',
+                overflowWrap: 'break-word',
               }}
             >
               <span className="gradient-text-hero">
@@ -272,14 +289,15 @@ export default function Hero() {
               variants={itemVariants}
               style={{
                 fontFamily: 'var(--font-hud)',
-                fontSize: '0.75rem',
-                letterSpacing: '0.3em',
+                fontSize: 'clamp(0.62rem, 1.8vw, 0.75rem)',
+                letterSpacing: 'clamp(0.14em, 0.4vw, 0.3em)',
                 textTransform: 'uppercase',
-                color: 'rgba(0,212,255,0.7)',
-                marginBottom: '1.5rem',
+                color: 'rgba(0,212,255,0.75)',
+                marginBottom: '1.25rem',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.75rem',
+                gap: '0.65rem',
+                flexWrap: 'wrap',
               }}
             >
               <span style={{ width: 30, height: 1, background: 'rgba(0,212,255,0.5)' }} />
@@ -394,7 +412,7 @@ export default function Hero() {
                     rel="noopener noreferrer"
                     aria-label={link.label}
                     style={{
-                      width: 38, height: 38,
+                      width: 44, height: 44,
                       borderRadius: '4px',
                       border: '1px solid rgba(0, 212, 255, 0.15)',
                       display: 'flex',
@@ -426,7 +444,14 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-            style={{ display: 'flex', justifyContent: 'center', position: 'relative', minHeight: 380 }}
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              position: 'relative',
+              minHeight: 'clamp(240px, 60vw, 380px)',
+              padding: '0.5rem 0',
+            }}
           >
             {/* Floating HUD data chips */}
             <HudChip label="STATUS" value="ACTIVE" style={{ top: '5%', left: '-5%' }} delay={1.0} />
@@ -442,8 +467,9 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator (desktop/tablet) */}
       <motion.div
+        className="hidden md:flex"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.2 }}

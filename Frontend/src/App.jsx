@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import CustomCursor from './components/CustomCursor';
 import Hero from './sections/Hero';
 import Footer from './components/Footer';
+import MobileBottomNav from './components/MobileBottomNav';
 import { useBackendWarmup } from './hooks/useBackendWarmup';
 
 // Lazy-load sections below the fold
@@ -101,6 +102,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <MobileBottomNav />
     </>
   );
 }

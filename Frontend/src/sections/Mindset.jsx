@@ -126,7 +126,7 @@ export default function Mindset() {
           transition={{ delay: 0.2 }}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
             gap: '1px',
             marginBottom: '3rem',
             borderRadius: '8px',
@@ -193,8 +193,8 @@ export default function Mindset() {
         {/* Value cards grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-          gap: '1.5rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 235px), 1fr))',
+          gap: '1.25rem',
         }}>
           {mindsetValues.map((value, i) => (
             <MindsetCard key={value.title} value={value} index={i} />

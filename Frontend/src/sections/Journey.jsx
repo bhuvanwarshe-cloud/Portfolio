@@ -43,10 +43,10 @@ export default function Journey() {
         <div
           style={{
             position: 'relative',
-            paddingLeft: '2rem',
+            paddingLeft: 'clamp(1.35rem, 4vw, 2rem)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '1.5rem',
+            gap: '1.25rem',
           }}
         >
           {/* Glowing vertical rail */}
@@ -66,8 +66,8 @@ export default function Journey() {
           {journeyMilestones.map((item, idx) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
               style={{ position: 'relative' }}
@@ -77,10 +77,10 @@ export default function Journey() {
                 aria-hidden="true"
                 style={{
                   position: 'absolute',
-                  left: -32,
+                  left: 'calc(-1 * clamp(1.35rem, 4vw, 2rem))',
                   top: 22,
-                  width: 16,
-                  height: 16,
+                  width: 14,
+                  height: 14,
                   borderRadius: '50%',
                   background: '#030508',
                   border: `2px solid ${item.color}`,
@@ -91,7 +91,7 @@ export default function Journey() {
               <div
                 className="hud-panel"
                 style={{
-                  padding: '1.45rem 1.6rem',
+                  padding: 'clamp(1.05rem, 3.2vw, 1.5rem)',
                   background: 'rgba(6, 10, 18, 0.92)',
                   border: `1px solid ${item.color}28`,
                   borderRadius: '10px',

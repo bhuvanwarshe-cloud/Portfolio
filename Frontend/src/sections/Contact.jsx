@@ -120,16 +120,16 @@ export default function Contact() {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '3rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+          gap: 'clamp(2rem, 5vw, 3rem)',
           maxWidth: 980,
           margin: '0 auto',
         }}>
           {/* ── Left: Contact Info ── */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.15 }}
           >
             {/* Intro message */}
             <div style={{
@@ -209,11 +209,12 @@ export default function Contact() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={isInView ? { opacity: 1, x: 0 } : {}}
-                      transition={{ delay: 0.4 + i * 0.08 }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : {}}
+                      transition={{ delay: 0.25 + i * 0.06 }}
                       style={{
                         display: 'flex', alignItems: 'center', gap: '0.75rem',
+                        minHeight: 44,
                         padding: '0.7rem 1rem',
                         background: 'rgba(6, 10, 18, 0.9)',
                         border: '1px solid rgba(255,255,255,0.06)',
@@ -241,9 +242,9 @@ export default function Contact() {
 
           {/* ── Right: Contact Form ── */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
             {status === 'sent' ? (
               <motion.div
@@ -281,7 +282,7 @@ export default function Contact() {
               </motion.div>
             ) : (
               <div style={{
-                padding: '2rem',
+                padding: 'clamp(1.15rem, 3.5vw, 2rem)',
                 background: 'rgba(6, 10, 18, 0.9)',
                 border: '1px solid rgba(0,212,255,0.1)',
                 borderRadius: '8px',
@@ -303,7 +304,7 @@ export default function Contact() {
                 </div>
 
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
                     <div>
                       <label htmlFor="name" style={{ fontFamily: 'var(--font-hud)', fontSize: '0.58rem', letterSpacing: '0.12em', color: 'var(--text-muted)', marginBottom: '0.4rem', display: 'block', textTransform: 'uppercase' }}>Name</label>
                       <input id="name" name="name" type="text" required placeholder="Your Name" value={form.name} onChange={handleChange} className="form-input" />

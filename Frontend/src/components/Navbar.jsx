@@ -202,6 +202,12 @@ export default function Navbar() {
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-menu"
+          style={{
+            minWidth: 44,
+            minHeight: 44,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
@@ -228,14 +234,14 @@ export default function Navbar() {
             transition={{ duration: 0.28 }}
             style={{
               background: 'rgba(3, 5, 8, 0.98)',
-              backdropFilter: 'blur(30px)',
               borderTop: '1px solid rgba(0, 212, 255, 0.15)',
               borderBottom: '1px solid rgba(0, 212, 255, 0.1)',
-              overflow: 'hidden',
+              overflowY: 'auto',
+              maxHeight: 'calc(100vh - 68px)',
             }}
           >
-            <div className="container" style={{ padding: '1.5rem 2rem' }}>
-              <nav aria-label="Mobile navigation" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+            <div className="container" style={{ padding: '1.25rem 1rem 1.5rem' }}>
+              <nav aria-label="Mobile navigation" style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                 {navLinks.map((link, i) => (
                   <motion.a
                     key={link.href}
@@ -245,7 +251,12 @@ export default function Navbar() {
                       handleNavClick(link.href);
                     }}
                     className={`nav-link ${activeSection === link.href.replace('#', '') ? 'active' : ''}`}
-                    style={{ fontSize: '0.88rem' }}
+                    style={{
+                      fontSize: '0.88rem',
+                      minHeight: 44,
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.04 }}
@@ -260,14 +271,14 @@ export default function Navbar() {
                     handleNavClick('#contact');
                   }}
                   className="btn-primary"
-                  style={{ display: 'inline-flex', width: 'fit-content', marginTop: '0.4rem' }}
+                  style={{ display: 'inline-flex', width: 'fit-content', marginTop: '0.5rem' }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
                 >
                   <span>Hire Me</span>
                 </motion.a>
-                <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.25rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.75rem' }}>
                   {NAV_SOCIALS.map((item) => {
                     const Icon = item.Icon;
                     return (
@@ -281,8 +292,8 @@ export default function Navbar() {
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.35 }}
                       style={{
-                        width: 38,
-                        height: 38,
+                        width: 44,
+                        height: 44,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -294,7 +305,7 @@ export default function Navbar() {
                       }}
                       whileHover={{ color: '#00d4ff', borderColor: 'rgba(0,212,255,0.5)', scale: 1.08 }}
                     >
-                      <Icon size={17} />
+                      <Icon size={18} />
                     </motion.a>
                     );
                   })}

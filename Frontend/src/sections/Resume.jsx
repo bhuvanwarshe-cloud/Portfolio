@@ -47,7 +47,7 @@ export default function Resume() {
         <div
           className="hud-panel"
           style={{
-            padding: '2rem',
+            padding: 'clamp(1.15rem, 3.5vw, 2rem)',
             background: 'rgba(6, 10, 18, 0.94)',
             border: '1px solid rgba(0, 212, 255, 0.22)',
             borderRadius: '10px',
@@ -56,8 +56,8 @@ export default function Resume() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '2rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: 'clamp(1.35rem, 3.5vw, 2rem)',
               alignItems: 'center',
             }}
           >
@@ -222,6 +222,7 @@ export default function Resume() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '0.45rem',
+                    minHeight: 44,
                     padding: '0.6rem 1rem',
                     borderRadius: '4px',
                     background: 'rgba(255, 255, 255, 0.03)',
@@ -252,16 +253,31 @@ export default function Resume() {
                 background: '#0a0f1a',
               }}
             >
-              <iframe
-                src={resumeMetadata.fileUrl}
-                title="Bhuvan Warshe Résumé PDF Preview"
+              <object
+                data={resumeMetadata.fileUrl}
+                type="application/pdf"
+                aria-label="Bhuvan Warshe Résumé PDF Preview"
                 style={{
                   width: '100%',
-                  height: 'min(78vh, 820px)',
+                  height: 'clamp(360px, 68vh, 820px)',
                   border: 'none',
                   display: 'block',
                 }}
-              />
+              >
+                <div style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+                  <p style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>
+                    Embedded PDF preview is not supported in this mobile browser. Open or download the PDF directly below:
+                  </p>
+                  <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                    <a href={resumeMetadata.fileUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                      <span>Open PDF in Browser</span>
+                    </a>
+                    <a href={resumeMetadata.fileUrl} download={resumeMetadata.fileName} className="btn-outline">
+                      Download PDF
+                    </a>
+                  </div>
+                </div>
+              </object>
             </div>
           )}
         </div>

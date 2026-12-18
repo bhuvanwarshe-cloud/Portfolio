@@ -11,7 +11,7 @@ export default function ProjectVisual({ project, hovered = false, compact = fals
   return (
     <div
       style={{
-        height: compact ? 168 : 185,
+        height: compact ? 'clamp(140px, 26vw, 168px)' : 'clamp(145px, 28vw, 185px)',
         background:
           project.visualType === 'ocean'
             ? 'linear-gradient(160deg, rgba(2, 24, 48, 0.96) 0%, rgba(3, 12, 28, 0.98) 100%)'

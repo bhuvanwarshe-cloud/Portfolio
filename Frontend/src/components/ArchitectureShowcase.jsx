@@ -47,7 +47,7 @@ export default function ArchitectureShowcase() {
       className="hud-panel"
       style={{
         marginBottom: '4rem',
-        padding: '1.75rem',
+        padding: 'clamp(1.1rem, 3.5vw, 1.75rem)',
         background: 'rgba(6, 10, 18, 0.92)',
         border: '1px solid rgba(0, 212, 255, 0.18)',
         borderRadius: '10px',
@@ -92,6 +92,7 @@ export default function ArchitectureShowcase() {
                 aria-pressed={active}
                 onClick={() => handleSelectSystem(sys.id)}
                 style={{
+                  minHeight: 44,
                   padding: '0.48rem 0.9rem',
                   borderRadius: '4px',
                   border: `1px solid ${active ? sys.color : 'rgba(255,255,255,0.1)'}`,
@@ -173,7 +174,7 @@ export default function ArchitectureShowcase() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
           gap: '1.25rem',
           alignItems: 'start',
         }}

@@ -101,7 +101,19 @@ body {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 max(1rem, env(safe-area-inset-left, 0px)) 0 max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 max(1.5rem, env(safe-area-inset-left, 0px)) 0 max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 max(2rem, env(safe-area-inset-left, 0px)) 0 max(2rem, env(safe-area-inset-right, 0px));
+  }
 }
 
 /* ────────────────────────────────────────
@@ -214,8 +226,10 @@ body {
 .btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 2.2rem;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
   background: linear-gradient(135deg, var(--arc-blue) 0%, #0080ff 100%);
   color: #000;
   font-family: var(--font-hud);
@@ -252,8 +266,10 @@ body {
 .btn-stark {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 2.2rem;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
   background: linear-gradient(135deg, var(--stark-red) 0%, #cc0000 100%);
   color: #fff;
   font-family: var(--font-hud);
@@ -277,8 +293,10 @@ body {
 .btn-outline {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 2.2rem;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
   background: transparent;
   color: var(--text-primary);
   font-family: var(--font-hud);
@@ -475,14 +493,14 @@ body {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 1000;
-  padding: 1.2rem 0;
+  padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 0 0.85rem;
   transition: all 0.4s ease;
 }
 
 .navbar.scrolled {
-  padding: 0.7rem 0;
-  background: rgba(3, 5, 8, 0.95);
-  backdrop-filter: blur(30px);
+  padding: calc(0.6rem + env(safe-area-inset-top, 0px)) 0 0.6rem;
+  background: rgba(3, 5, 8, 0.96);
+  backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(0, 212, 255, 0.15);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.03);
 }
@@ -789,17 +807,65 @@ body {
 /* ────────────────────────────────────────
    RESPONSIVE
 ──────────────────────────────────────── */
-@media (max-width: 768px) {
-  .section { padding: 5rem 0; }
-  .hero { padding-top: 70px; }
-  #particle-canvas { opacity: 0.4; }
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 680px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.mobile-bottom-dock {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .section { padding: 4rem 0; }
+  .hero { padding-top: calc(74px + env(safe-area-inset-top, 0px)); }
+  #particle-canvas { opacity: 0.35; }
+  .hud-scanline { display: none; }
   .arc-ring-3, .arc-ring-4 { display: none; }
+  .glass, .glass-hud, .glass-stark, .navbar.scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .btn-primary, .btn-stark, .btn-outline {
+    padding: 0.72rem 1.25rem;
+  }
+  .mobile-bottom-dock {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    background: rgba(3, 5, 8, 0.96);
+    border-top: 1px solid rgba(0, 212, 255, 0.2);
+    padding: 0.35rem max(0.5rem, env(safe-area-inset-left, 0px)) calc(0.35rem + env(safe-area-inset-bottom, 0px)) max(0.5rem, env(safe-area-inset-right, 0px));
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+  }
+  .footer-safe-bottom {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 
 @media (max-width: 480px) {
-  .container { padding: 0 1.2rem; }
   #particle-canvas { opacity: 0.25; }
-  .hud-scanline { display: none; }
+  .section-title { font-size: clamp(1.85rem, 8vw, 2.5rem); }
 }
 
 /* ────────────────────────────────────────
@@ -865,8 +931,18 @@ body.cursor-none-global * {
 /* ─── RESPONSIVE NAVBAR HELPERS ─── */
 .desktop-nav {
   display: flex;
-  gap: 2rem;
+  gap: 1.15rem;
   align-items: center;
+}
+
+@media (min-width: 1180px) {
+  .desktop-nav {
+    gap: 1.85rem;
+  }
+}
+
+.nav-link {
+  white-space: nowrap;
 }
 
 .mobile-hamburger-btn {

@@ -16,8 +16,8 @@ function SkillBar({ name, level, delay = 0, color = '#00d4ff' }) {
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, x: -15 }}
-      animate={isInView ? { opacity: 1, x: 0 } : {}}
+      initial={{ opacity: 0, y: 12 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay }}
       style={{ marginBottom: '1rem' }}
       onMouseEnter={() => setHovered(true)}
@@ -233,8 +233,8 @@ export default function Skills() {
         {/* Skills Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
-          gap: '1.5rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+          gap: '1.25rem',
         }}>
           {skills.map((cat, i) => (
             <SkillCategory

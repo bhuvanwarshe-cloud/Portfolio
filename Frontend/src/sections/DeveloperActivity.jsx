@@ -564,7 +564,7 @@ export default function DeveloperActivity() {
             <div
               className="hud-panel"
               style={{
-                padding: '1.65rem',
+                padding: 'clamp(1.05rem, 3.5vw, 1.65rem)',
                 background: 'rgba(6, 10, 18, 0.92)',
                 border: '1px solid rgba(0, 212, 255, 0.18)',
                 borderRadius: '10px',
@@ -662,7 +662,7 @@ export default function DeveloperActivity() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
                   gap: '0.85rem',
                   marginBottom: '1.35rem',
                 }}
@@ -707,7 +707,7 @@ export default function DeveloperActivity() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
                   gap: '1.25rem',
                 }}
               >
@@ -739,9 +739,10 @@ export default function DeveloperActivity() {
                           border: '1px solid rgba(0, 212, 255, 0.12)',
                           textDecoration: 'none',
                           display: 'flex',
+                          flexWrap: 'wrap',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          gap: '0.75rem',
+                          gap: '0.55rem',
                         }}
                       >
                         <div style={{ minWidth: 0 }}>
@@ -865,7 +866,7 @@ export default function DeveloperActivity() {
               <div
                 className="hud-panel"
                 style={{
-                  padding: '1.75rem',
+                  padding: 'clamp(1.05rem, 3.5vw, 1.75rem)',
                   background: 'rgba(6, 10, 18, 0.92)',
                   border: '1px solid rgba(0, 212, 255, 0.18)',
                   borderRadius: '10px',
@@ -961,7 +962,7 @@ export default function DeveloperActivity() {
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 245px), 1fr))',
                     gap: '2rem',
                     alignItems: 'center',
                   }}
@@ -1026,7 +1027,7 @@ export default function DeveloperActivity() {
                     </div>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.85rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 135px), 1fr))', gap: '0.85rem' }}>
                     {lcMetricCards.map((m) => {
                       const Icon = m.icon;
                       return (
@@ -1077,7 +1078,7 @@ export default function DeveloperActivity() {
                       Latest {lcStats.recentSubmissions.length} AC
                     </span>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.75rem' }}>
                     {lcStats.recentSubmissions.map((sub) => (
                       <a
                         key={sub.id}
